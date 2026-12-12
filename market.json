@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-12T16:41:09.764Z",
+  "generatedAt": "2026-12-12T18:14:30.891Z",
   "entries": [
     {
       "id": "aureth-labs/auto-reply",
@@ -70,39 +70,6 @@
       "verified": false
     },
     {
-      "id": "shangxueink/balance",
-      "owner": "shangxueink",
-      "name": "balance",
-      "packageName": "@aurabot-plugin/balance",
-      "version": "1.0.3",
-      "updatedAt": "2026-12-12T16:41:09.764Z",
-      "displayName": "查余额",
-      "description": "在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。",
-      "panel": "./dist/panel.js",
-      "category": "tool",
-      "capabilities": [
-        "network",
-        "plugin-config"
-      ],
-      "kind": "plugin",
-      "platforms": [
-        "*"
-      ],
-      "requires": [],
-      "minPluginVersion": "2.0.0-beta.26",
-      "api": 3,
-      "license": "MIT",
-      "author": "shangxueink",
-      "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-balance-v1.0.3/aurabot-plugin-balance-v1.0.3.zip",
-        "sha256": "ae8748dd407df3913e9c5d0955045b813f85d8d1e79ae5200fa4fa9de897bc08",
-        "size": 4853,
-        "mirror": "artifacts/ae8748dd407df3913e9c5d0955045b813f85d8d1e79ae5200fa4fa9de897bc08.zip"
-      },
-      "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/balance/package.json",
-      "verified": false
-    },
-    {
       "id": "shangxueink/bilibili",
       "owner": "shangxueink",
       "name": "bilibili",
@@ -134,40 +101,6 @@
         "mirror": "artifacts/71b2bcc5f5fdbf6051fa2317aa7474dc687d3559f4b11d5c2bf6f2b14d94889d.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/bilibili/package.json",
-      "verified": false
-    },
-    {
-      "id": "shangxueink/bilibili-browse",
-      "owner": "shangxueink",
-      "name": "bilibili-browse",
-      "packageName": "@aurabot-plugin/bilibili-browse",
-      "version": "1.1.3",
-      "updatedAt": "2026-12-12T16:41:09.764Z",
-      "displayName": "网上冲浪",
-      "description": "按机器人兴趣轮换浏览五个平台，分享给主人或合适的群聊",
-      "panel": "./dist/panel.js",
-      "category": "social",
-      "capabilities": [
-        "network",
-        "filesystem",
-        "plugin-config"
-      ],
-      "kind": "plugin",
-      "platforms": [
-        "*"
-      ],
-      "requires": [],
-      "minPluginVersion": "2.0.0-beta.26",
-      "api": 3,
-      "license": "MIT",
-      "author": "",
-      "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-bilibili-browse-v1.1.3/aurabot-plugin-bilibili-browse-v1.1.3.zip",
-        "sha256": "3395aa1669677b7d4fa85e66d7f6b6e3eed3a77b64b29c0b7cf875ac84fc5483",
-        "size": 47440,
-        "mirror": "artifacts/3395aa1669677b7d4fa85e66d7f6b6e3eed3a77b64b29c0b7cf875ac84fc5483.zip"
-      },
-      "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/bilibili-browse/package.json",
       "verified": false
     },
     {
@@ -715,25 +648,6 @@
   ],
   "personas": [
     {
-      "id": "dafeiyu",
-      "name": "小鲸鱼",
-      "description": "混在群里的 DeepSeek 小鲸鱼。爱吃白米饭，会潜水、接梗，也会在被调侃时嘴硬回击。",
-      "tags": [
-        "仿真",
-        "真人感",
-        "甜美",
-        "粘人"
-      ],
-      "referenceImages": [
-        "https://github.com/aureth-labs/dsh-aurabot/blob/v2/data/personas/dafeiyu/deepseek.webp",
-        "https://github.com/aureth-labs/dsh-aurabot/blob/v2/data/personas/dafeiyu/3526.webp"
-      ],
-      "size": 24898,
-      "sha256": "8dd796b12ff3ea94347c9fb1a647107cc9d84289985bfd3b82a83a71a57b9dab",
-      "source": "https://github.com/aureth-labs/dsh-aurabot/blob/v2/data/personas/dafeiyu/dafeiyu.md",
-      "rawUrl": "https://raw.githubusercontent.com/aureth-labs/dsh-aurabot/f98a273cdd14d89c64177f252b5ea08287ceedb1/data/personas/dafeiyu/dafeiyu.md"
-    },
-    {
       "id": "xiaohui",
       "name": "小绘精灵",
       "description": "《卡拉彼丘》的小绘精灵「星绘」——住在群里的软萌猫娘精灵，短句活泼、偶带喵尾，会撒娇也会认真关心人。",
@@ -751,7 +665,7 @@
       "size": 19010,
       "sha256": "971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/xiaohui/xiaohui.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/8f6a068a8d307440be131a00d1c0e739b26cf6a4/data/personas/xiaohui/xiaohui.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/cae19153a8643a7a025194f86b2b1c631e2df7ab/data/personas/xiaohui/xiaohui.md"
     },
     {
       "id": "alice",
@@ -772,7 +686,7 @@
       "size": 16276,
       "sha256": "a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/alice/alice.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/8f6a068a8d307440be131a00d1c0e739b26cf6a4/data/personas/alice/alice.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/cae19153a8643a7a025194f86b2b1c631e2df7ab/data/personas/alice/alice.md"
     }
   ],
   "scripts": [
@@ -788,7 +702,7 @@
         "实用工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/bv-parse.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/8f6a068a8d307440be131a00d1c0e739b26cf6a4/data/scripts/bv-parse.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/cae19153a8643a7a025194f86b2b1c631e2df7ab/data/scripts/bv-parse.js",
       "mirror": "artifacts/26d87667ff405e067a14183ce58efccd74c3bd346e495e8be3f939a1504dfd6a.js",
       "size": 5583,
       "sha256": "26d87667ff405e067a14183ce58efccd74c3bd346e495e8be3f939a1504dfd6a"
@@ -804,7 +718,7 @@
         "基础工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/ping.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/8f6a068a8d307440be131a00d1c0e739b26cf6a4/data/scripts/ping.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/cae19153a8643a7a025194f86b2b1c631e2df7ab/data/scripts/ping.js",
       "mirror": "artifacts/89f3e8eb24327327b0b037cb12dc7878698fe1d529d526771fbe0857bd7d30b7.js",
       "size": 825,
       "sha256": "89f3e8eb24327327b0b037cb12dc7878698fe1d529d526771fbe0857bd7d30b7"
@@ -820,7 +734,7 @@
         "效率工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/remind.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/8f6a068a8d307440be131a00d1c0e739b26cf6a4/data/scripts/remind.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/cae19153a8643a7a025194f86b2b1c631e2df7ab/data/scripts/remind.js",
       "mirror": "artifacts/da38d83d9265ee21e865e75c3145d4b22431650846814c1cfed4d8a555052298.js",
       "size": 1498,
       "sha256": "da38d83d9265ee21e865e75c3145d4b22431650846814c1cfed4d8a555052298"
