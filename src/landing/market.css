@@ -18,7 +18,6 @@
   --vp-c-success-soft: rgba(16, 185, 129, 0.14);
   --vp-shadow-2: 0 3px 12px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.07);
   --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
-  /* 置顶球的实心色：亮色用 brand-1，暗色用 brand-3，都保证白字够读 */
   --ball-fill: #3451b2;
   --ball-fill-hover: #3a5ccc;
 }
@@ -158,8 +157,6 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   outline: none;
 }
 .search input::placeholder { color: var(--vp-c-text-3); }
-
-/* 让 chip 自己参与 .search 的换行布局，而不是挤成一块 */
 .chips { display: contents; }
 .chip {
   display: inline-flex;
@@ -381,8 +378,6 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
 .nomatch { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 0; }
 .foot { margin-top: 40px; font-size: 12.5px; color: var(--vp-c-text-3); }
 .foot code { font-size: 12px; }
-
-/* 右下角的滚动进度球：滚到底变置顶按钮 */
 .ball {
   position: fixed;
   right: 22px;
