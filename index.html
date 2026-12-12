@@ -26,7 +26,6 @@
   --vp-c-success-soft: rgba(16, 185, 129, 0.14);
   --vp-shadow-2: 0 3px 12px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.07);
   --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
-  /* 置顶球的实心色：亮色用 brand-1，暗色用 brand-3，都保证白字够读 */
   --ball-fill: #3451b2;
   --ball-fill-hover: #3a5ccc;
 }
@@ -166,8 +165,6 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   outline: none;
 }
 .search input::placeholder { color: var(--vp-c-text-3); }
-
-/* 让 chip 自己参与 .search 的换行布局，而不是挤成一块 */
 .chips { display: contents; }
 .chip {
   display: inline-flex;
@@ -389,8 +386,6 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
 .nomatch { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 0; }
 .foot { margin-top: 40px; font-size: 12.5px; color: var(--vp-c-text-3); }
 .foot code { font-size: 12px; }
-
-/* 右下角的滚动进度球：滚到底变置顶按钮 */
 .ball {
   position: fixed;
   right: 22px;
@@ -524,8 +519,8 @@ body.embed .report { margin-top: 28px; }
   <header class="top">
     <h1>AuraBot <em>插件市场</em></h1>
     <p class="meta">
-      收录 19 个插件<span class="dot">·</span>生成于
-      <time class="stamp" datetime="2026-12-12T18:14:30.891Z" data-iso="2026-12-12T18:14:30.891Z" title="2026-12-12T18:14:30.891Z">2026-12-13 02:14:30 (GMT+8)</time><span class="dot">·</span><a href="./market.json">market.json</a>
+      收录 22 个插件<span class="dot">·</span>生成于
+      <time class="stamp" datetime="2026-12-12T19:55:29.400Z" data-iso="2026-12-12T19:55:29.400Z" title="2026-12-12T19:55:29.400Z">2026-12-13 03:55:29 (GMT+8)</time><span class="dot">·</span><a href="./market.json">market.json</a>
     </p>
   </header>
 
@@ -575,7 +570,7 @@ body.embed .report { margin-top: 28px; }
         </details>
       </div>
     </article>
-    <article class="card" data-search="qq 回赞 shangxueink&#x2F;autolike autolike shangxueink 定期检查资料点赞并自动回赞，也可在聊天中请求模型点赞。 社交 social plugin network filesystem plugin-config qq onebot " data-owner="shangxueink">
+    <article class="card" data-search="qq 回赞 shangxueink&#x2F;autolike autolike shangxueink 收到 qq 资料点赞时自动回赞，也可在聊天中请求模型点赞。 社交 social plugin network filesystem plugin-config qq onebot " data-owner="shangxueink">
       <div class="card-head">
         <span class="badge" aria-hidden="true">社</span>
         <div class="card-title">
@@ -583,7 +578,7 @@ body.embed .report { margin-top: 28px; }
           <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/autolike</code>
         </div>
       </div>
-      <p class="desc">定期检查资料点赞并自动回赞，也可在聊天中请求模型点赞。</p>
+      <p class="desc">收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。</p>
       
       <div class="pills">
         <span class="pill pill-brand">社交</span>
@@ -591,12 +586,38 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.1.3</span>
+        <span class="version">v1.2.0</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;autolike&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.1.3&#x2F;aurabot-plugin-autolike-v1.1.3.zip" download>下载 ZIP<span class="menu-size">6.4 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.2.0&#x2F;aurabot-plugin-autolike-v1.2.0.zip" download>下载 ZIP<span class="menu-size">6.9 KB</span></a>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" data-search="查余额 shangxueink&#x2F;balance balance shangxueink 在受信任的私聊里查询 deepseek 官方和中转站账户余额。 工具 tool plugin network plugin-config * " data-owner="shangxueink">
+      <div class="card-head">
+        <span class="badge" aria-hidden="true">工</span>
+        <div class="card-title">
+          <h2>查余额</h2>
+          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/balance</code>
+        </div>
+      </div>
+      <p class="desc">在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。</p>
+      
+      <div class="pills">
+        <span class="pill pill-brand">工具</span>
+        <span class="pill">network</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        
+      </div>
+      <div class="card-foot">
+        <span class="version">v1.0.4</span>
+        <details class="menu">
+          <summary aria-label="更多操作" title="更多操作">···</summary>
+          <div class="menu-pop">
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;balance&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-balance-v1.0.4&#x2F;aurabot-plugin-balance-v1.0.4.zip" download>下载 ZIP<span class="menu-size">6.4 KB</span></a>
           </div>
         </details>
       </div>
@@ -627,6 +648,32 @@ body.embed .report { margin-top: 28px; }
         </details>
       </div>
     </article>
+    <article class="card" data-search="网上冲浪 shangxueink&#x2F;bilibili-browse bilibili-browse shangxueink 指定一个机器人按人格兴趣浏览 b 站、小黑盒和红果短剧，结合好感度和话题选择私聊或白名单群分享 社交 social plugin network filesystem plugin-config * " data-owner="shangxueink">
+      <div class="card-head">
+        <span class="badge" aria-hidden="true">社</span>
+        <div class="card-title">
+          <h2>网上冲浪</h2>
+          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/bilibili-browse</code>
+        </div>
+      </div>
+      <p class="desc">指定一个机器人按人格兴趣浏览 B 站、小黑盒和红果短剧，结合好感度和话题选择私聊或白名单群分享</p>
+      
+      <div class="pills">
+        <span class="pill pill-brand">社交</span>
+        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        
+      </div>
+      <div class="card-foot">
+        <span class="version">v1.2.1</span>
+        <details class="menu">
+          <summary aria-label="更多操作" title="更多操作">···</summary>
+          <div class="menu-pop">
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-browse&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-browse-v1.2.1&#x2F;aurabot-plugin-bilibili-browse-v1.2.1.zip" download>下载 ZIP<span class="menu-size">53.3 KB</span></a>
+          </div>
+        </details>
+      </div>
+    </article>
     <article class="card" data-search="哔哩哔哩动态订阅 shangxueink&#x2F;bilibili-dynamic bilibili-dynamic shangxueink 按群订阅哔哩哔哩博主的文字和图片动态，支持引用推送取消订阅。 社交 social plugin network filesystem plugin-config * " data-owner="shangxueink">
       <div class="card-head">
         <span class="badge" aria-hidden="true">社</span>
@@ -643,12 +690,12 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.0.1</span>
+        <span class="version">v1.0.2</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-dynamic&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-dynamic-v1.0.1&#x2F;aurabot-plugin-bilibili-dynamic-v1.0.1.zip" download>下载 ZIP<span class="menu-size">10.4 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-dynamic-v1.0.2&#x2F;aurabot-plugin-bilibili-dynamic-v1.0.2.zip" download>下载 ZIP<span class="menu-size">10.8 KB</span></a>
           </div>
         </details>
       </div>
@@ -705,7 +752,7 @@ body.embed .report { margin-top: 28px; }
         </details>
       </div>
     </article>
-    <article class="card" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink 用指定的表情回应当前 qq 或 onebot 会话中的一条消息。 社交 social plugin network qq onebot " data-owner="shangxueink">
+    <article class="card" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink 用指定的表情回应当前 qq 或 onebot 群聊中的一条消息。 社交 social plugin network qq onebot " data-owner="shangxueink">
       <div class="card-head">
         <span class="badge" aria-hidden="true">社</span>
         <div class="card-title">
@@ -713,7 +760,7 @@ body.embed .report { margin-top: 28px; }
           <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/emoji-react</code>
         </div>
       </div>
-      <p class="desc">用指定的表情回应当前 QQ 或 OneBot 会话中的一条消息。</p>
+      <p class="desc">用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。</p>
       
       <div class="pills">
         <span class="pill pill-brand">社交</span>
@@ -721,12 +768,12 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.0.2</span>
+        <span class="version">v1.0.4</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;emoji-react&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-emoji-react-v1.0.2&#x2F;aurabot-plugin-emoji-react-v1.0.2.zip" download>下载 ZIP<span class="menu-size">3.4 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-emoji-react-v1.0.4&#x2F;aurabot-plugin-emoji-react-v1.0.4.zip" download>下载 ZIP<span class="menu-size">3.5 KB</span></a>
           </div>
         </details>
       </div>
@@ -747,12 +794,12 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.0.3</span>
+        <span class="version">v1.0.4</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;mentions-catchup&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-mentions-catchup-v1.0.3&#x2F;aurabot-plugin-mentions-catchup-v1.0.3.zip" download>下载 ZIP<span class="menu-size">4.7 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-mentions-catchup-v1.0.4&#x2F;aurabot-plugin-mentions-catchup-v1.0.4.zip" download>下载 ZIP<span class="menu-size">4.9 KB</span></a>
           </div>
         </details>
       </div>
@@ -929,12 +976,12 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.0.1</span>
+        <span class="version">v1.0.2</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;roco-merchant&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-roco-merchant-v1.0.1&#x2F;aurabot-plugin-roco-merchant-v1.0.1.zip" download>下载 ZIP<span class="menu-size">9.6 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-roco-merchant-v1.0.2&#x2F;aurabot-plugin-roco-merchant-v1.0.2.zip" download>下载 ZIP<span class="menu-size">9.8 KB</span></a>
           </div>
         </details>
       </div>
@@ -955,12 +1002,38 @@ body.embed .report { margin-top: 28px; }
         
       </div>
       <div class="card-foot">
-        <span class="version">v1.0.1</span>
+        <span class="version">v1.0.2</span>
         <details class="menu">
           <summary aria-label="更多操作" title="更多操作">···</summary>
           <div class="menu-pop">
             <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;steam-friend-status&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-steam-friend-status-v1.0.1&#x2F;aurabot-plugin-steam-friend-status-v1.0.1.zip" download>下载 ZIP<span class="menu-size">11.8 KB</span></a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-steam-friend-status-v1.0.2&#x2F;aurabot-plugin-steam-friend-status-v1.0.2.zip" download>下载 ZIP<span class="menu-size">12.2 KB</span></a>
+          </div>
+        </details>
+      </div>
+    </article>
+    <article class="card" data-search="订阅推送中心 shangxueink&#x2F;subscription-router subscription-router shangxueink 按来源将订阅内容分发到白名单群聊或私聊，支持多目标和随机单选。 管理 manage service 服务 plugin-config filesystem * " data-owner="shangxueink">
+      <div class="card-head">
+        <span class="badge" aria-hidden="true">管</span>
+        <div class="card-title">
+          <h2>订阅推送中心</h2>
+          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/subscription-router</code>
+        </div>
+      </div>
+      <p class="desc">按来源将订阅内容分发到白名单群聊或私聊，支持多目标和随机单选。</p>
+      
+      <div class="pills">
+        <span class="pill pill-brand">管理</span>
+        <span class="pill">服务</span><span class="pill">plugin-config</span><span class="pill">filesystem</span><span class="pill">*</span>
+        
+      </div>
+      <div class="card-foot">
+        <span class="version">v1.0.0</span>
+        <details class="menu">
+          <summary aria-label="更多操作" title="更多操作">···</summary>
+          <div class="menu-pop">
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;subscription-router&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-subscription-router-v1.0.0&#x2F;aurabot-plugin-subscription-router-v1.0.0.zip" download>下载 ZIP<span class="menu-size">4.3 KB</span></a>
           </div>
         </details>
       </div>
@@ -1063,7 +1136,7 @@ body.embed .report { margin-top: 28px; }
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard1.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard2.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"></template>
       <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
         <a class="ps-link" href="#personas/xiaohui" data-preview hidden>查看原文</a>
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;cae19153a8643a7a025194f86b2b1c631e2df7ab&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19010" data-digest="971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38">下载文件 ↓</a>
+        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;f32bfcc84c60b2dcee8a32e35398b115dabdc5c3&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19010" data-digest="971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38">下载文件 ↓</a>
       </div></div>
     </article>
     <article class="ps-card" data-id="alice" data-persona="alice 爱丽丝 《蔚蓝档案》千年科技学院游戏开发部的天童爱丽丝。自称勇者、常蹦出“邦邦邦邦”游戏台词的纯真少女，最喜欢和 Sensei 一起去冒险。 二次元 蔚蓝档案 勇者 可爱 游戏 ">
@@ -1073,7 +1146,7 @@ body.embed .report { margin-top: 28px; }
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_1.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_2.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_3.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"></template>
       <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
         <a class="ps-link" href="#personas/alice" data-preview hidden>查看原文</a>
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;cae19153a8643a7a025194f86b2b1c631e2df7ab&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16276" data-digest="a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2">下载文件 ↓</a>
+        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;f32bfcc84c60b2dcee8a32e35398b115dabdc5c3&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16276" data-digest="a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2">下载文件 ↓</a>
       </div></div>
     </article>
     </div>
@@ -1092,25 +1165,25 @@ body.embed .report { margin-top: 28px; }
     <article class="ps-card" data-script-id="bv-parse">
       <div class="ps-ident"><h3>BV 号解析</h3><code>bv-parse.js</code></div>
       <p class="ps-desc">自动识别消息中的 BV 号、哔哩哔哩视频链接或 b23.tv 短链并输出播放链接，支持保留分享标题与防循环解析。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.1.2</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">5.5 KB</span><span class="ps-tag">哔哩哔哩</span><span class="ps-tag">链接解析</span><span class="ps-tag">实用工具</span></div>
+      <div class="ps-tags"><span class="ps-tag">v1.1.2</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">5.3 KB</span><span class="ps-tag">哔哩哔哩</span><span class="ps-tag">链接解析</span><span class="ps-tag">实用工具</span></div>
       <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;cae19153a8643a7a025194f86b2b1c631e2df7ab&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" download="bv-parse.js">下载脚本 ↓</a>
+        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;f32bfcc84c60b2dcee8a32e35398b115dabdc5c3&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" download="bv-parse.js">下载脚本 ↓</a>
       </div></div>
     </article>
     <article class="ps-card" data-script-id="ping">
       <div class="ps-ident"><h3>Ping 检测</h3><code>ping.js</code></div>
       <p class="ps-desc">发送 ping 指令快速检测机器人是否在线并能正常回复当前会话。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">825 B</span><span class="ps-tag">检测</span><span class="ps-tag">基础工具</span></div>
+      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">690 B</span><span class="ps-tag">检测</span><span class="ps-tag">基础工具</span></div>
       <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;ping.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;cae19153a8643a7a025194f86b2b1c631e2df7ab&#x2F;data&#x2F;scripts&#x2F;ping.js" download="ping.js">下载脚本 ↓</a>
+        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;f32bfcc84c60b2dcee8a32e35398b115dabdc5c3&#x2F;data&#x2F;scripts&#x2F;ping.js" download="ping.js">下载脚本 ↓</a>
       </div></div>
     </article>
     <article class="ps-card" data-script-id="remind">
       <div class="ps-ident"><h3>定时提醒</h3><code>remind.js</code></div>
       <p class="ps-desc">在当前私聊或群聊中用指令设置几分钟后的定时文字提醒，随插件卸载自动清理。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">1.5 KB</span><span class="ps-tag">提醒</span><span class="ps-tag">效率工具</span></div>
+      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">1.3 KB</span><span class="ps-tag">提醒</span><span class="ps-tag">效率工具</span></div>
       <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;remind.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;cae19153a8643a7a025194f86b2b1c631e2df7ab&#x2F;data&#x2F;scripts&#x2F;remind.js" download="remind.js">下载脚本 ↓</a>
+        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;f32bfcc84c60b2dcee8a32e35398b115dabdc5c3&#x2F;data&#x2F;scripts&#x2F;remind.js" download="remind.js">下载脚本 ↓</a>
       </div></div>
     </article>
     </div>
@@ -1120,19 +1193,9 @@ body.embed .report { margin-top: 28px; }
   <section class="report">
     <div class="report-head">
       <h2>构建报告</h2>
-      <span class="report-counts">收录 19 · 跳过 2 · 改名 0</span>
+      <span class="report-counts">收录 22 · 跳过 0 · 改名 0</span>
     </div>
-    <details class="report-block">
-      <summary>跳过 2 个（清单不合法）</summary>
-      <table class="report-table">
-        <thead><tr><th>id</th><th>原因</th><th></th></tr></thead>
-        <tbody>
-          <tr><td><code>—</code></td><td class="why">versions.json 缺少 @aurabot-plugin&#x2F;bilibili-browse@1.2.0 的发布记录</td><td class="src"><a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-browse&#x2F;package.json" target="_blank" rel="noreferrer noopener">来源</a></td></tr>
-          <tr><td><code>—</code></td><td class="why">versions.json 缺少 @aurabot-plugin&#x2F;balance@1.0.4 的发布记录</td><td class="src"><a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;balance&#x2F;package.json" target="_blank" rel="noreferrer noopener">来源</a></td></tr>
-        </tbody>
-      </table>
-    </details>
-    
+    <p class="report-clean">这一版没有跳过也没有改名，清单全是干净的。</p>
     <p class="report-link"><a href="./report.md">完整报告 report.md</a></p>
   </section>
 
