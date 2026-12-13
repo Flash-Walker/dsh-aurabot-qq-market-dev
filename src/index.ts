@@ -5,6 +5,7 @@ import { mirrorArtifacts } from './artifacts.js'
 import { buildMarket, readPreviousEntries } from './build.js'
 import { parseRegistry } from './registry.js'
 import { renderLanding } from './landing.js'
+import { createFileReader } from './github-file.js'
 import { buildPersonas } from './personas.js'
 import { buildScripts } from './scripts.js'
 import { renderReport } from './report.js'
@@ -30,7 +31,7 @@ async function main(): Promise<number> {
   const command = process.argv[2]
   if (command !== 'build') {
     console.error(
-      '用法：node lib/index.js build [--registry data/registry/registry.jsonl] [--out dist/market.json] [--report dist/report.md] [--verified data/verified.json] [--artifact-dir dist-of-author] [--strict]',
+      '用法：node lib/index.js build [--registry data/registry/registry.jsonl] [--out dist/market.json] [--previous previous/market.json] [--report dist/report.md] [--verified data/verified.json] [--artifact-dir dist-of-author] [--strict]',
     )
     return 2
   }
@@ -58,18 +59,32 @@ async function main(): Promise<number> {
       : [],
   )
 
-  const result = await buildMarket(sources, { verified, previous: await readPreviousEntries(outPath) })
+  const previousPath = resolve(arg('--previous', outPath))
+  const previous = await readPreviousEntries(previousPath)
+  const result = await buildMarket(sources, { verified, previous })
   for (const reason of errors) result.failures.push({ source: registry, reason })
 
-  await mirrorArtifacts(result, dirname(outPath), arg('--artifact-dir', '') || undefined)
+  const reused = await mirrorArtifacts(
+    result,
+    dirname(outPath),
+    arg('--artifact-dir', '') || undefined,
+    {
+      entries: previous,
+      root: dirname(previousPath),
+    },
+  )
+  console.log(`复用已校验的同版本插件 ZIP：${reused} 个`)
+  const readSource = createFileReader()
   result.index.personas = await buildPersonas(
     resolve(arg('--personas', 'data/registry/personas.jsonl')),
     result.failures,
+    readSource,
   )
   result.index.scripts = await buildScripts(
     resolve(arg('--scripts', 'data/registry/scripts.jsonl')),
     dirname(outPath),
     result.failures,
+    readSource,
   )
 
   await mkdir(dirname(outPath), { recursive: true })

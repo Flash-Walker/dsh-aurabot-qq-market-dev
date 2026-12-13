@@ -9,3 +9,5 @@
 把作品的 GitHub 文件链接加到对应的收录表，提交 Pull Request 即可。
 
 [插件](data/registry/registry.jsonl) · [脚本](data/registry/scripts.jsonl) · [人格](data/registry/personas.jsonl) · [投稿与发布指南](https://aureth-labs.github.io/dsh-aurabot-qq-docs/dev/market-publish)
+
+插件更新请递增版本号并发布 ZIP。市场每轮检查清单和发布记录，同版本且校验一致的 ZIP 可复用。脚本和人格每轮重新拉取，按文件内容计算 SHA-256，无需升级版本号。希望自动跟进更新时，请提交分支链接，指向固定提交的链接只会读取该提交的内容。

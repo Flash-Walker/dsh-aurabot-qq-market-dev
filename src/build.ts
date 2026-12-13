@@ -17,7 +17,8 @@ export interface Failure {
 
 const timestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i
 
-type PreviousEntry = Pick<MarketEntry, 'id' | 'version' | 'packageName'> & { updatedAt?: string }
+export type PreviousEntry = Pick<MarketEntry, 'id' | 'version' | 'packageName'> &
+  Partial<Pick<MarketEntry, 'updatedAt' | 'source' | 'artifact' | 'api'>>
 
 export async function readPreviousEntries(path: string): Promise<PreviousEntry[]> {
   try {

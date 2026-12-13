@@ -46,14 +46,16 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run check
       - run: pnpm test
-      - name: 读取上次发布的模块更新时间
+      - name: 读取上次发布的索引与插件镜像
         shell: bash
         run: |
           set -euo pipefail
           if git ls-remote --exit-code --heads origin refs/heads/market > /dev/null; then
             git fetch --no-tags --depth=1 origin refs/heads/market
-            mkdir -p dist
-            git show FETCH_HEAD:market.json > dist/market.json
+            # 单独解包，避免已下架的插件和旧脚本混入本次发布。
+            mkdir -p "$RUNNER_TEMP/previous-market"
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/previous-market"
+            test -s "$RUNNER_TEMP/previous-market/market.json"
           else
             status=$?
             # 首次发布时还没有 market 分支。网络故障应终止构建，避免重置全部时间。
@@ -62,7 +64,7 @@ jobs:
       - name: 构建市场索引
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: pnpm run market
+        run: pnpm run market --previous "$RUNNER_TEMP/previous-market/market.json"
       - name: 将构建报告写入任务摘要
         if: always()
         run: |

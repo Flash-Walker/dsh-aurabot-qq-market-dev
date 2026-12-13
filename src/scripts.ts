@@ -1,8 +1,7 @@
-import { execFile } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { promisify } from 'node:util'
+import { createFileReader } from './github-file.js'
 import { asRawView, type Failure } from './build.js'
 import type { MarketScript } from './types.js'
 
@@ -11,53 +10,6 @@ const validId = (id: string) =>
 
 const NAMED_APPLY_RE =
   /\bexport\s+(?:async\s+)?function\s+apply\b|\bexport\s+(?:const|let|var)\s+apply\b|\bexport\s*\{[^}]*\bapply\b[^}]*\}/
-
-const git = promisify(execFile)
-
-async function pinnedFile(raw: string, refs: Map<string, Promise<string>>) {
-  const [, owner, repo, ref, ...path] = new URL(raw).pathname.split('/')
-  if (/^[0-9a-f]{40}$/i.test(ref!)) return raw
-  const name = decodeURIComponent(ref!)
-  if (!/^[\p{L}\p{N}._/-]+$/u.test(name)) throw Error('无效的 Git 引用，请使用文件永久链接')
-  const repository = 'https://github.com/' + owner + '/' + repo + '.git'
-  const key = repository + '#' + name
-  if (!refs.has(key)) {
-    const branch = 'refs/heads/' + name
-    const tag = 'refs/tags/' + name
-    const resolve = git(
-      'git',
-      [
-        '-c',
-        'credential.helper=',
-        'ls-remote',
-        '--exit-code',
-        '--',
-        repository,
-        branch,
-        tag,
-        tag + '^{}',
-      ],
-      { timeout: 15000, windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } },
-    ).then(({ stdout }) => {
-      const hashes = new Map(
-        stdout
-          .trim()
-          .split(/\r?\n/)
-          .map((line) => {
-            const [sha, reference] = line.split('\t')
-            return [reference, sha] as const
-          }),
-      )
-      const sha = hashes.get(branch) || hashes.get(tag + '^{}') || hashes.get(tag)
-      if (!sha || !/^[a-f0-9]{40}$/.test(sha)) throw Error('无法解析 Git 提交')
-      return sha
-    })
-    refs.set(key, resolve)
-  }
-  return (
-    'https://raw.githubusercontent.com/' + [owner, repo, await refs.get(key), ...path].join('/')
-  )
-}
 
 function unquoteStringLiteral(raw: string): string {
   const trimmed = raw.trim()
@@ -104,9 +56,13 @@ function extractJsdocField(text: string, field: string): string {
   return re.exec(header)?.[1]?.trim() || ''
 }
 
-export async function buildScripts(registry: string, output?: string, failures?: Failure[]) {
+export async function buildScripts(
+  registry: string,
+  output?: string,
+  failures?: Failure[],
+  readSource = createFileReader(),
+) {
   const scripts: MarketScript[] = []
-  const refs = new Map<string, Promise<string>>()
   const urls = new Set<string>()
   let content: string
   try {
@@ -157,21 +113,7 @@ export async function buildScripts(registry: string, output?: string, failures?:
         throw Error('脚本 ID 无效或重复（须为小写字母开头、仅含小写字母/数字/-，2~40 字）')
       }
       if (urls.has(source)) throw Error('重复的脚本文件链接')
-      const rawUrl = await pinnedFile(raw, refs)
-      const response = await fetch(rawUrl, {
-        signal: AbortSignal.timeout(15_000),
-        redirect: 'error',
-      })
-      if (!response.ok || !response.body)
-        throw Error('GitHub 文件读取失败，HTTP ' + response.status)
-      const chunks: Uint8Array[] = []
-      let size = 0
-      for await (const chunk of response.body) {
-        size += chunk.byteLength
-        if (size > 256 * 1024) throw Error('脚本文件超过 256 KiB')
-        chunks.push(chunk)
-      }
-      const bytes = Buffer.concat(chunks)
+      const { rawUrl, bytes, size } = await readSource(raw, '脚本')
       if (!bytes.length) throw Error('脚本文件为空')
       const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
       if (!NAMED_APPLY_RE.test(text)) throw Error('脚本缺少 ESM 具名导出 apply(ctx, config)')
