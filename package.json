@@ -6,8 +6,7 @@
   "description": "AuraBot 插件市场的索引与镜像构建：收录 package.json 地址，拉取、校验，生成 market.json",
   "license": "MIT",
   "engines": {
-    "node": ">=22.2",
-    "pnpm": "11.1.2"
+    "node": ">=22.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
@@ -28,11 +27,9 @@
     "mustache": "^4.2.0",
     "yauzl": "^3.4.0"
   },
-  "packageManager": "pnpm@11.1.2",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.1.2",
       "onFail": "error"
     }
   }
