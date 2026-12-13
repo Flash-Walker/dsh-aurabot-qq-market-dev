@@ -35,15 +35,41 @@
     }
   }
 
-  var grid = document.getElementById('grid')
-  if (!grid) return
+  const catalog = document.getElementById('catalog')
+  const PAGE_SIZE = Number(catalog.dataset.pageSize)
+  const toolbar = document.querySelector('.toolbar')
+  const results = document.getElementById('results')
+  const search = document.getElementById('search')
+  const searchBox = document.getElementById('search-box')
+  const chipBar = document.getElementById('chips')
+  const clear = document.getElementById('clear')
+  const categories = document.getElementById('categories')
+  const sort = document.getElementById('sort')
+  const pagers = [document.getElementById('pager-top'), document.getElementById('pager-bottom')]
+  const counter = document.getElementById('page-count')
+  const nomatch = document.getElementById('no-match')
+  let current
+  let visible = []
+  let category = ''
+  let page = 1
+  let terms = []
 
+  function market(panel, name) {
+    const items = Array.from(panel.querySelectorAll('article'), (el) => ({
+      el,
+      text: [el.dataset.search || el.dataset.persona, el.dataset.owner].join(' ').toLowerCase(),
+      owner: el.dataset.owner.toLowerCase(),
+      updated: Date.parse(el.dataset.updated) || 0,
+    }))
+    return { panel, name, items, draft: '', terms: [], page: 1 }
+  }
   var plugins = document.getElementById('plugins')
   var personas = document.getElementById('personas')
   var scripts = document.getElementById('scripts')
   var links = document.querySelectorAll('#market-nav a')
   var cards = personas.querySelectorAll('[data-persona]')
   var detail = document.getElementById('persona-detail')
+  const markets = [market(plugins, '插件'), market(scripts, '脚本'), market(personas, '人格')]
   var activePreview
   async function readCard(link, signal) {
     var response = await fetch(link.href, {
@@ -60,6 +86,7 @@
     return bytes
   }
   function selectMarket() {
+    clearTimeout(typing)
     if (activePreview) activePreview.abort()
     var detailId = location.hash.split('/')[1]
     var showPersonas = location.hash === '#personas' || location.hash.startsWith('#personas/')
@@ -95,20 +122,38 @@
           if (!controller.signal.aborted) output.textContent = '原文读取失败：' + error.message
         })
     }
-    document.body.classList.toggle('persona-view', showPersonas || showScripts)
-    plugins.hidden = showPersonas || showScripts
-    personas.hidden = !showPersonas
-    if (scripts) scripts.hidden = !showScripts
-    if (card) detail.scrollIntoView({ block: 'start' })
-    links.forEach(function (link) {
-      var activeHash = showPersonas ? '#personas' : showScripts ? '#scripts' : '#plugins'
-      if (link.hash === activeHash) link.setAttribute('aria-current', 'page')
+    if (current) Object.assign(current, { terms, draft: search.value, page })
+    current = markets.find(
+      (m) => m.panel === (showPersonas ? personas : showScripts ? scripts : plugins),
+    )
+    markets.forEach((m) => {
+      m.panel.hidden = m !== current
+    })
+    links.forEach((link) => {
+      if (link.hash === '#' + current.panel.id) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     })
+    toolbar.hidden = results.hidden = !!card
+    categories.hidden = sort.hidden = current.panel !== plugins
+    document.querySelector('.report').hidden = current.panel !== plugins
+    document.querySelector('.foot').hidden = current.panel !== plugins
+    document.getElementById('submit-persona').hidden = !showPersonas
+    search.value = current.draft
+    search.setAttribute('aria-label', '搜索' + current.name)
+    terms = current.terms
+    renderChips()
+    run(current.page)
+    window.scrollTo(0, 0)
   }
-  selectMarket()
   window.addEventListener('hashchange', selectMarket)
-  var personaSearch = document.getElementById('persona-search')
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        event.preventDefault()
+        scrollToGrid()
+      }
+    })
+  })
   cards.forEach(function (card) {
     card.querySelector('[data-preview]').hidden = false
   })
@@ -128,69 +173,28 @@
       window.alert('下载失败：' + error.message)
     }
   })
-  personaSearch.hidden = !cards.length
-  function filterPersonas() {
-    var term = personaSearch.value.trim().toLowerCase()
-    var matches = 0
-    cards.forEach(function (card) {
-      card.hidden = !card.dataset.persona.toLowerCase().includes(term)
-      if (!card.hidden) matches++
+  catalog.querySelectorAll('.owner img').forEach((image) => {
+    image.addEventListener('error', () => {
+      image.hidden = true
     })
-    document.getElementById('persona-no-match').hidden = matches > 0
-  }
-  personaSearch.addEventListener('input', filterPersonas)
-
-  var PAGE_SIZE = Number(grid.dataset.pageSize)
-  var items = Array.prototype.map.call(grid.children, function (card) {
-    return {
-      el: card,
-      text: card.getAttribute('data-search') || '',
-      owner: card.getAttribute('data-owner') || '',
-    }
+    if (image.complete && !image.naturalWidth) image.hidden = true
   })
-  var visible = items
-  var pagers = [document.getElementById('pager-top'), document.getElementById('pager-bottom')]
-  var counter = document.getElementById('page-count')
-  var nomatch = document.getElementById('no-match')
-  var search = document.getElementById('search')
-  var searchBox = document.getElementById('search-box')
-  var chipBar = document.getElementById('chips')
-  var terms = []
-  var searching = false
-  var page = 1
-
-  if (window.self !== window.top || /(^|[?&])embed(=|&|$)/.test(location.search)) {
-    document.body.classList.add('embed')
-  }
 
   function pageCount() {
     return Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
   }
 
   function makeTerm(raw) {
-    var lower = raw.toLowerCase()
-    if (raw.charAt(0) === '@') return { raw: raw, owner: lower.slice(1), text: '' }
-    return { raw: raw, owner: null, text: lower }
+    const lower = raw.toLowerCase()
+    if (lower.startsWith('@')) return { raw, prefix: lower.slice(1) }
+    const author = /(?:^|\s)author:@?([a-z0-9-]+)(?=\s|$)/.exec(lower)
+    return { raw, owner: author?.[1], text: author ? lower.replace(author[0], ' ').trim() : lower }
   }
 
-  function liveTerms() {
-    var list = terms.slice()
-    var draft = search ? search.value.trim() : ''
-    if (draft) list.push(makeTerm(draft))
-    return list
-  }
-
-  function matches(item, list) {
-    for (var i = 0; i < list.length; i++) {
-      var term = list[i]
-      if (term.owner !== null) {
-        if (!term.owner) continue
-        if (item.owner.indexOf(term.owner) !== 0) return false
-      } else if (item.text.indexOf(term.text) < 0) {
-        return false
-      }
-    }
-    return true
+  function matches(item, term) {
+    if (term.prefix !== undefined) return item.owner.startsWith(term.prefix)
+    if (term.owner && term.owner !== item.owner) return false
+    return term.text.split(/\s+/).every((word) => item.text.includes(word))
   }
 
   function hasTerm(raw) {
@@ -224,13 +228,23 @@
     })
   }
 
-  function run() {
-    var list = liveTerms()
-    searching = list.length > 0
-    visible = items.filter(function (item) {
-      return matches(item, list)
+  function run(target = 1) {
+    const list = terms.slice()
+    if (search.value.trim()) list.push(makeTerm(search.value.trim()))
+    clear.hidden = !list.length
+    search.placeholder = terms.length
+      ? '继续搜索' + current.name
+      : '搜索' + current.name + '或输入 author:用户名'
+    visible = current.items.filter((item) => {
+      if (
+        current.panel === plugins &&
+        category &&
+        !item.el.dataset.categories.split(' ').includes(category)
+      )
+        return false
+      return list.every((term) => matches(item, term))
     })
-    page = 1
+    page = Math.min(target, pageCount())
     apply()
   }
 
@@ -291,51 +305,72 @@
   }
 
   function apply() {
-    var i
-    for (i = 0; i < items.length; i++) items[i].el.setAttribute('hidden', '')
-    var from = (page - 1) * PAGE_SIZE
-    var to = Math.min(from + PAGE_SIZE, visible.length)
-    for (i = from; i < to; i++) visible[i].el.removeAttribute('hidden')
-
-    pagers.forEach(paint)
-    if (counter) {
-      var head = searching ? '找到 ' + visible.length + ' 个 · ' : ''
-      counter.innerHTML = head + '第 <b>' + page + '</b> / ' + pageCount() + ' 页'
-    }
-    if (nomatch) {
-      if (searching && !visible.length) {
-        var shown = liveTerms()
-          .map(function (term) {
-            return term.raw
-          })
-          .join(' ')
-        nomatch.textContent = '没有匹配「' + shown + '」的插件。'
-        nomatch.removeAttribute('hidden')
-      } else {
-        nomatch.setAttribute('hidden', '')
-      }
-    }
+    const from = (page - 1) * PAGE_SIZE
+    const shown = new Set(visible.slice(from, from + PAGE_SIZE))
+    current.items.forEach((item) => {
+      item.el.hidden = !shown.has(item)
+    })
+    pagers.forEach((pager) => {
+      pager.hidden = pageCount() <= 1 || !detail.hidden
+      if (!pager.hidden) paint(pager)
+    })
+    counter.textContent =
+      '共 ' +
+      visible.length +
+      ' 个' +
+      current.name +
+      (pageCount() > 1 ? ' · 第 ' + page + ' / ' + pageCount() + ' 页' : '')
+    nomatch.hidden = !detail.hidden || !current.items.length || !!visible.length
+    nomatch.textContent = '没有符合条件的' + current.name + '，请尝试其他关键词或清除筛选。'
+    if (sync) requestAnimationFrame(sync)
   }
 
   function scrollToGrid() {
-    var bar = document.querySelector('.toolbar')
-    var offset = (bar ? bar.offsetHeight : 0) + 10
-    var top = grid.getBoundingClientRect().top + window.pageYOffset - offset
-    window.scrollTo({ top: top, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-
   function go(target) {
     page = Math.min(Math.max(1, target), pageCount())
     apply()
     scrollToGrid()
   }
+  clear.addEventListener('click', () => {
+    terms = []
+    search.value = ''
+    renderChips()
+    run()
+    search.focus()
+  })
+  categories.addEventListener('click', (event) => {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    category = selected.dataset.category
+    for (const button of categories.children)
+      button.setAttribute('aria-pressed', button === selected)
+    run()
+  })
+  const original = markets[0].items
+  sort.addEventListener('click', (event) => {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    for (const button of sort.children) button.setAttribute('aria-pressed', button === selected)
+    const recent = selected !== sort.firstElementChild
+    current.items = recent ? [...original].sort((a, b) => b.updated - a.updated) : original
+    for (const item of current.items) {
+      const time = item.el.querySelector('time')
+      if (!time || !item.updated) continue
+      time.hidden = !recent
+      time.textContent = '最近更新 ' + new Date(item.updated).toLocaleDateString('zh-CN')
+    }
+    plugins.append(...current.items.map((item) => item.el))
+    run()
+  })
 
   if (search) {
     var typing
 
     var preview = function () {
       clearTimeout(typing)
-      typing = setTimeout(run, 80)
+      typing = setTimeout(() => run(), 80)
     }
 
     var commit = function () {
@@ -349,6 +384,7 @@
 
     search.addEventListener('input', preview)
     search.addEventListener('keydown', function (event) {
+      if (event.isComposing) return
       if (event.key === 'Enter') {
         event.preventDefault()
         commit()
@@ -371,65 +407,35 @@
       }
     })
 
-    search.addEventListener('blur', function (event) {
-      if (searchBox && event.relatedTarget && searchBox.contains(event.relatedTarget)) return
-      commit()
-    })
     if (searchBox) {
       searchBox.addEventListener('click', function (event) {
         if (event.target === searchBox || event.target === chipBar) search.focus()
       })
     }
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+      if (detail.hidden && event.key === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
         search.focus()
         search.select()
       }
     })
   }
-
-  grid.addEventListener('click', function (event) {
-    var trigger = event.target.closest ? event.target.closest('.owner') : null
+  catalog.addEventListener('click', (event) => {
+    const trigger = event.target.closest('.owner')
     if (!trigger) return
-    event.preventDefault()
-    var owner = trigger.getAttribute('data-owner')
-    if (!owner) return
-    var raw = '@' + owner
-    if (!hasTerm(raw)) {
-      terms.push(makeTerm(raw))
-      renderChips()
+    terms = [makeTerm('author:' + trigger.dataset.owner)]
+    search.value = ''
+    if (current.panel === plugins) {
+      category = ''
+      for (const button of categories.children)
+        button.setAttribute('aria-pressed', !button.dataset.category)
     }
+    renderChips()
     run()
     scrollToGrid()
   })
 
-  var menus = Array.prototype.slice.call(document.querySelectorAll('details.menu'))
-  menus.forEach(function (menu) {
-    menu.addEventListener('toggle', function () {
-      if (!menu.open) return
-      menus.forEach(function (other) {
-        if (other !== menu) other.open = false
-      })
-    })
-  })
-  document.addEventListener('click', function (event) {
-    menus.forEach(function (menu) {
-      if (menu.open && !menu.contains(event.target)) menu.open = false
-    })
-  })
-  document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return
-    menus.forEach(function (menu) {
-      menu.open = false
-    })
-  })
-
-  pagers.forEach(function (pager) {
-    if (pager) pager.removeAttribute('hidden')
-  })
-  apply()
-
+  selectMarket()
   var ball = document.getElementById('ball')
   var bar = document.getElementById('ball-bar')
   var pct = document.getElementById('ball-pct')

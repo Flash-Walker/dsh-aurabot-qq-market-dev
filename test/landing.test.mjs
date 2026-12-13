@@ -9,13 +9,14 @@ test('the standalone landing page renders cards and reports before JavaScript ru
     id: 'alice/demo',
     name: 'demo',
     owner: 'alice',
+    kind: 'service',
     category: 'tool',
     displayName: '<em>演示</em>',
     description: '“你好” & {{count}}',
     verified: true,
     version: '1.0.0',
     capabilities: ['chat'],
-    platforms: ['qq'],
+    platforms: ['*'],
     source: 'https://example.com/package.json',
     artifact: { url: 'https://example.com/demo.zip', size: 2048 },
   }
@@ -27,11 +28,49 @@ test('the standalone landing page renders cards and reports before JavaScript ru
   assert.match(html, /<h2>&lt;em&gt;演示/)
   assert.match(html, /“你好” &amp; {{count}}/)
   assert.match(html, /2\.0 KB/)
+  assert.match(html, /data-category="tool" aria-pressed="false">工具/)
+  assert.match(html, /data-category="service" aria-pressed="false">服务/)
+  assert.match(html, /data-categories="service tool /)
+  assert.match(html, /<span>全平台<\/span>/)
+  assert.match(html, /aria-label="筛选作者 alice"/)
   assert.match(html, /x &lt; y/)
   assert.match(html, /<code>a<\/code><\/td><td><code>b<\/code>/)
   assert.match(html, /<style>[\s\S]+?<\/style>/)
   assert.match(html, /<script>[\s\S]+?<\/script>/)
   assert.doesNotMatch(html, /<script[^>]*\bsrc=|<link[^>]*rel="stylesheet"/i)
+})
+
+test('三个市场共用作者筛选，支持脚本作者和人格来源仓库，非法用户名不会拼进头像地址', () => {
+  const scripts = [
+    {
+      id: 'demo',
+      name: '示例',
+      tags: ['互动'],
+      author: '@Alice',
+      source: 'https://github.com/acme/scripts',
+    },
+    { id: 'bad', name: '未署名', author: '../foo', source: 'https://example.com/team/demo' },
+  ]
+  const personas = [
+    { id: 'p', name: '小绘', source: 'https://github.com/Bob/cards/blob/main/p.md' },
+  ]
+  const html = renderLanding({
+    index: { generatedAt, entries: [], scripts, personas },
+    failures: [],
+    renamed: [],
+  })
+  assert.match(
+    html,
+    />插件市场<\/a>\s*<a href="#scripts">脚本市场<\/a>\s*<a href="#personas">人格市场/,
+  )
+  assert.match(html, /data-script-id="demo" data-owner="Alice" data-search="[^"]*互动/)
+  assert.match(html, /data-owner="Bob" data-id="p"/)
+  assert.deepEqual(
+    [...html.matchAll(/src="https:\/\/avatars\.githubusercontent\.com\/([^?]+)\?s=64"/g)].map(
+      (m) => m[1],
+    ),
+    ['Alice', 'Bob'],
+  )
 })
 
 test('an empty registry still renders the clean build report', () => {
@@ -41,12 +80,24 @@ test('an empty registry still renders the clean build report', () => {
 })
 
 test('人格搜索包含简介和标签，预览图使用图片直链', () => {
-  const personas = [{
-    id: 'whale', name: '小鲸鱼', description: 'DeepSeek', tags: ['群聊'],
-    referenceImages: ['https://github.com/test/cards/blob/main/whale.webp'],
-  }]
-  const html = renderLanding({ index: { generatedAt, entries: [], personas }, failures: [], renamed: [] })
+  const personas = [
+    {
+      id: 'whale',
+      name: '小鲸鱼',
+      description: 'DeepSeek',
+      tags: ['群聊'],
+      referenceImages: ['https://github.com/test/cards/blob/main/whale.webp'],
+    },
+  ]
+  const html = renderLanding({
+    index: { generatedAt, entries: [], personas },
+    failures: [],
+    renamed: [],
+  })
   assert.match(html, /data-persona="whale 小鲸鱼 DeepSeek 群聊 /)
   assert.doesNotMatch(html, /id="persona-tag"/)
-  assert.match(html.replaceAll('&#x2F;', '/'), /<img src="https:\/\/raw\.githubusercontent\.com\/test\/cards\/main\/whale.webp"/)
+  assert.match(
+    html.replaceAll('&#x2F;', '/'),
+    /<img src="https:\/\/raw\.githubusercontent\.com\/test\/cards\/main\/whale.webp"/,
+  )
 })

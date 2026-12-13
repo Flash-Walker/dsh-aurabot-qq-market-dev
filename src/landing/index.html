@@ -10,17 +10,22 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <h1>AuraBot <em>插件市场</em></h1>
-    <p class="meta">
-      收录 {{count}} 个插件<span class="dot">·</span>生成于
-      <time class="stamp" datetime="{{generatedAt}}" data-iso="{{generatedAt}}" title="{{generatedAt}}">{{localTime}}</time><span class="dot">·</span><a href="./market.json">market.json</a>
-    </p>
-  </header>
+  <nav id="market-nav" aria-label="市场切换">
+    <a href="#plugins" aria-current="page">插件市场</a>
+    <a href="#scripts">脚本市场</a>
+    <a href="#personas">人格市场</a>
+  </nav>
 
-  <nav id="market-nav" aria-label="市场分类"><a href="#plugins">插件市场</a><a href="#personas">人格市场</a><a href="#scripts">脚本市场</a></nav>
-  <section id="plugins" aria-label="插件市场">
-  <div class="toolbar">
+  <section class="toolbar" aria-label="搜索与筛选">
+    <header>
+      <div>
+        <h1>搜索与筛选</h1>
+        <p class="meta">此数据最后更新于 <time datetime="{{generatedAt}}" data-iso="{{generatedAt}}" title="{{generatedAt}}">{{localTime}}</time></p>
+      </div>
+      <a href="./market.json">market.json</a>
+      <a id="submit-persona" href="https://github.com/aureth-labs/dsh-aurabot-qq-market-dev#投稿人格" target="_blank" rel="noopener noreferrer" hidden>投稿人格 ↗</a>
+    </header>
+    <div class="filters">
     <div class="search" id="search-box">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
@@ -28,70 +33,83 @@
       </svg>
       <span class="chips" id="chips"></span>
       <input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false"
-        placeholder="搜插件名、简介或标签，回车确认" aria-label="搜索插件">
+        placeholder="搜索插件或输入 author:用户名" aria-label="搜索插件">
+      <button type="button" id="clear" aria-label="清空搜索" hidden>×</button>
     </div>
-    <span class="toolbar-label" id="page-count">第 <b>1</b> / {{pages}} 页</span>
-    <span class="spacer"></span>
+      <div class="sort" id="sort">
+        <button type="button" aria-pressed="true">全部 {{count}}</button>
+        <button type="button" aria-pressed="false">最近更新</button>
+      </div>
+    </div>
+    <div id="categories" aria-label="插件分类">
+      <button type="button" data-category="" aria-pressed="true">全部分类</button>
+      {{#categories}}<button type="button" data-category="{{value}}" aria-pressed="false">{{label}}</button>{{/categories}}
+    </div>
+  </section>
+  <div id="results">
+    <span id="page-count" role="status">共 {{count}} 个插件</span>
     <nav class="pager" id="pager-top" aria-label="翻页" hidden></nav>
   </div>
-
-  <p class="nomatch" id="no-match" hidden></p>
-  {{^count}}<p class="empty">这一版还没有收录任何插件。</p>{{/count}}
-  <main class="grid" id="grid" data-page-size="{{pageSize}}">
+  <p id="no-match" hidden></p>
+  <main id="catalog" data-page-size="{{pageSize}}">
+  <section id="plugins" class="grid" aria-label="插件市场">
     {{#cards}}
-    <article class="card" data-search="{{search}}" data-owner="{{ownerLower}}">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">{{initial}}</span>
-        <div class="card-title">
-          <h2>{{displayName}}</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="{{owner}}" title="只看 {{owner}} 的插件">{{owner}}</button>/{{name}}</code>
-        </div>
-      </div>
-      {{#description}}<p class="desc">{{.}}</p>{{/description}}
-      {{^description}}<p class="desc desc-empty">作者没写简介</p>{{/description}}
+    <article class="card" data-search="{{search}}" data-categories="{{#categoryKeys}}{{.}} {{/categoryKeys}}" data-updated="{{updatedAt}}" data-owner="{{login}}">
+      <h2>{{displayName}}</h2>
+      <p class="meta">v{{version}} · {{categoryLabel}} · {{id}}</p>
+      {{#updatedAt}}<time class="meta" datetime="{{.}}" hidden></time>{{/updatedAt}}
+      <p class="desc">{{description}}{{^description}}作者没写简介{{/description}}</p>
       <div class="pills">
-        <span class="pill pill-brand">{{categoryLabel}}</span>
-        {{#badges}}<span class="pill">{{.}}</span>{{/badges}}
-        {{#verified}}<span class="pill pill-ok">已审核</span>{{/verified}}
+        {{#platforms}}<span>{{.}}</span>{{/platforms}}
+        {{#verified}}<span>已审核</span>{{/verified}}
       </div>
-      <div class="card-foot">
-        <span class="version">v{{version}}</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="{{source}}" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="{{artifact.url}}" download>下载 ZIP<span class="menu-size">{{size}}</span></a>
-          </div>
-        </details>
-      </div>
+      {{#permissions}}<p class="meta">会用到：{{.}}</p>{{/permissions}}
+      <footer>
+        <a class="primary" href="{{artifact.url}}" download>下载 ZIP</a>
+        <a href="{{source}}" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">{{size}}</span>
+        {{> publisher}}
+      </footer>
     </article>
     {{/cards}}
-  </main>
-
-  <nav class="pager pager-bottom" id="pager-bottom" aria-label="翻页" hidden></nav>
+    {{^count}}<p>这一版还没有收录任何插件。</p>{{/count}}
   </section>
 
-  <section id="personas" class="persona-square">
-    <div id="persona-list">
-    <div class="ps-heading"><h2>人格市场</h2><a class="ps-button" href="https://github.com/aureth-labs/dsh-aurabot-qq-market-dev#投稿人格">投稿人格 ↗</a></div>
-    <div class="ps-tools">
-      <input class="ps-search" id="persona-search" type="search" placeholder="搜索名称、简介或标签…" aria-label="搜索人格" hidden>
-    </div>
-    <p id="persona-no-match" hidden>没有匹配的人格。</p>
-    <div class="ps-grid">
+  <section id="scripts" class="grid" aria-label="脚本市场" hidden>
+    {{#scripts}}
+    <article class="card" data-script-id="{{id}}" data-owner="{{login}}" data-search="{{id}} {{name}} {{description}} {{author}} {{#tags}}{{.}} {{/tags}}">
+      <h2>{{name}}</h2>
+      <p class="meta">{{#version}}v{{.}} · {{/version}}{{id}}.js</p>
+      <p class="desc">{{description}}</p>
+      <div class="pills">{{#tags}}<span>{{.}}</span>{{/tags}}</div>
+      <footer>
+        <a class="primary" href="{{#mirror}}./{{.}}{{/mirror}}{{^mirror}}{{rawUrl}}{{/mirror}}" download="{{id}}.js">下载脚本</a>
+        <a href="{{source}}" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+        <span class="meta">{{sizeLabel}}</span>
+        {{> publisher}}
+      </footer>
+    </article>
+    {{/scripts}}
+    {{^scripts}}<p>暂无脚本投稿。</p>{{/scripts}}
+  </section>
+
+  <section id="personas" aria-label="人格市场" hidden>
+    <div id="persona-list" class="grid">
     {{#personas}}
-    <article class="ps-card" data-id="{{id}}" data-persona="{{id}} {{name}} {{description}} {{#tags}}{{.}} {{/tags}}">
-      <div class="ps-ident"><h3><a class="ps-title" href="#personas/{{id}}">{{name}}</a></h3></div>
-      {{#description}}<p class="ps-desc">{{.}}</p>{{/description}}
-      <div class="ps-tags">{{#tags}}<span class="ps-tag">{{.}}</span>{{/tags}}</div>
+    <article class="card" data-owner="{{login}}" data-id="{{id}}" data-persona="{{id}} {{name}} {{description}} {{#tags}}{{.}} {{/tags}}">
+      <h3><a href="#personas/{{id}}">{{name}}</a></h3>
+      <p class="meta">{{id}}.md</p>
+      <p class="desc">{{description}}</p>
+      <div class="pills">{{#tags}}<span>{{.}}</span>{{/tags}}</div>
       <template class="ps-reference-template">{{#referenceImages}}<img src="{{.}}" alt="{{name}}人设参考图" referrerpolicy="no-referrer">{{/referenceImages}}</template>
-      <div class="ps-foot"><a class="ps-link" href="{{source}}" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-link" href="#personas/{{id}}" data-preview hidden>查看原文</a>
-        <a class="ps-button" href="{{rawUrl}}" download="{{id}}.md" data-size="{{size}}" data-digest="{{sha256}}">下载文件 ↓</a>
-      </div></div>
+      <footer>
+        <a class="primary" href="{{rawUrl}}" download="{{id}}.md" data-size="{{size}}" data-digest="{{sha256}}">下载文件</a>
+        <a href="#personas/{{id}}" data-preview hidden>查看原文</a>
+        <a href="{{source}}" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        {{> publisher}}
+      </footer>
     </article>
     {{/personas}}
-    </div>
     {{^personas}}<p>暂无人格投稿。</p>{{/personas}}
     </div>
     <section id="persona-detail" class="ps-detail" hidden aria-labelledby="persona-title">
@@ -101,22 +119,8 @@
     </section>
   </section>
 
-  <section id="scripts" class="persona-square" hidden>
-    <div class="ps-heading"><h2>脚本市场</h2><span class="report-counts">共 {{scriptCount}} 个单文件脚本</span></div>
-    <div class="ps-grid">
-    {{#scripts}}
-    <article class="ps-card" data-script-id="{{id}}">
-      <div class="ps-ident"><h3>{{name}}</h3><code>{{id}}.js</code></div>
-      {{#description}}<p class="ps-desc">{{.}}</p>{{/description}}
-      <div class="ps-tags">{{#version}}<span class="ps-tag">v{{.}}</span>{{/version}}{{#author}}<span class="ps-tag">@{{.}}</span>{{/author}}<span class="ps-tag">{{sizeLabel}}</span>{{#tags}}<span class="ps-tag">{{.}}</span>{{/tags}}</div>
-      <div class="ps-foot"><a class="ps-link" href="{{source}}" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="{{rawUrl}}" download="{{id}}.js">下载脚本 ↓</a>
-      </div></div>
-    </article>
-    {{/scripts}}
-    </div>
-    {{^scripts}}<p>暂无脚本投稿。</p>{{/scripts}}
-  </section>
+  </main>
+  <nav class="pager" id="pager-bottom" aria-label="翻页" hidden></nav>
 
   <section class="report">
     <div class="report-head">
