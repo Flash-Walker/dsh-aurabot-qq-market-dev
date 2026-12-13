@@ -1,7 +1,7 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-13T07:43:57.407Z
-- 收录成功：22
+- 生成时间：2026-12-13T09:32:08.635Z
+- 收录成功：21
 - 收录人格：2
 - 收录脚本：3
 - 跳过（清单或发行包无效）：0
@@ -11,7 +11,6 @@
 
 | id | 版本 | 分类 | 审核 |
 | --- | --- | --- | --- |
-| aureth-labs/auto-reply | 2.0.1 | tool | 未审核 |
 | shangxueink/autolike | 1.2.0 | social | 未审核 |
 | shangxueink/balance | 1.0.4 | tool | 未审核 |
 | shangxueink/bilibili | 2.0.1 | social | 未审核 |
@@ -38,6 +37,6 @@
 
 | id | 名称 | 版本 | 作者 |
 | --- | --- | --- | --- |
-| bv-parse | BV 号解析 | 1.1.2 | shangxueink |
+| bv-parse | BV 号解析 | 1.2.0 | shangxueink |
 | ping | Ping 检测 | 1.0.1 | shangxueink |
 | remind | 定时提醒 | 1.0.1 | shangxueink |
