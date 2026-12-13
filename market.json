@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-13T11:17:00.352Z",
+  "generatedAt": "2026-12-13T12:56:21.836Z",
   "entries": [
     {
       "id": "shangxueink/autolike",
@@ -136,6 +136,44 @@
         "mirror": "artifacts/6bfb54cf81f7aeb854cac35f4061a05a60541da3c69c081a18d5ada3e2608b78.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/bilibili-browse/package.json",
+      "verified": false
+    },
+    {
+      "id": "shangxueink/bilibili-dynamic",
+      "owner": "shangxueink",
+      "name": "bilibili-dynamic",
+      "packageName": "@aurabot-plugin/bilibili-dynamic",
+      "version": "1.0.4",
+      "updatedAt": "2026-12-13T12:56:21.836Z",
+      "displayName": "哔哩哔哩动态订阅",
+      "description": "按群订阅哔哩哔哩博主的文字和图片动态，支持引用推送取消订阅。",
+      "panel": "./dist/panel.js",
+      "category": "social",
+      "capabilities": [
+        "network",
+        "filesystem",
+        "plugin-config"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "requires": [
+        "bilibili",
+        "database",
+        "subscriptions"
+      ],
+      "minPluginVersion": "2.0.0-beta.34",
+      "api": 3,
+      "license": "MIT",
+      "author": "shangxueink",
+      "artifact": {
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-bilibili-dynamic-v1.0.4/aurabot-plugin-bilibili-dynamic-v1.0.4.zip",
+        "sha256": "7456fb803a2482ddddd739a67a13845e0ea19fe11c3d6ff9265c01f3d36a9ace",
+        "size": 11904,
+        "mirror": "artifacts/7456fb803a2482ddddd739a67a13845e0ea19fe11c3d6ff9265c01f3d36a9ace.zip"
+      },
+      "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/bilibili-dynamic/package.json",
       "verified": false
     },
     {
@@ -471,6 +509,80 @@
       "verified": false
     },
     {
+      "id": "shangxueink/roco-merchant",
+      "owner": "shangxueink",
+      "name": "roco-merchant",
+      "packageName": "@aurabot-plugin/roco-merchant",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-13T12:56:21.836Z",
+      "displayName": "洛克王国购买订阅插件",
+      "description": "查询洛克王国远行商人的在售商品，按刷新时间向已订阅的群播报。",
+      "panel": "./dist/panel.js",
+      "category": "social",
+      "capabilities": [
+        "network",
+        "plugin-config"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "requires": [
+        "database",
+        "http",
+        "subscriptions"
+      ],
+      "minPluginVersion": "2.0.0-beta.34",
+      "api": 3,
+      "license": "MIT",
+      "author": "shangxueink",
+      "artifact": {
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-roco-merchant-v1.0.3/aurabot-plugin-roco-merchant-v1.0.3.zip",
+        "sha256": "47778a99b53bc9017ae0595406da4754facdb683fc3e80e7edd3ac0aaaf48f9a",
+        "size": 10513,
+        "mirror": "artifacts/47778a99b53bc9017ae0595406da4754facdb683fc3e80e7edd3ac0aaaf48f9a.zip"
+      },
+      "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/roco-merchant/package.json",
+      "verified": false
+    },
+    {
+      "id": "shangxueink/steam-friend-status",
+      "owner": "shangxueink",
+      "name": "steam-friend-status",
+      "packageName": "@aurabot-plugin/steam-friend-status",
+      "version": "1.0.4",
+      "updatedAt": "2026-12-13T12:56:21.836Z",
+      "displayName": "Steam 好友状态订阅",
+      "description": "通过个人主页或好友码订阅 Steam 玩家，向指定群播报开始、切换和结束游戏。",
+      "panel": "./dist/panel.js",
+      "category": "social",
+      "capabilities": [
+        "network",
+        "plugin-config"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "requires": [
+        "database",
+        "http",
+        "subscriptions"
+      ],
+      "minPluginVersion": "2.0.0-beta.34",
+      "api": 3,
+      "license": "MIT",
+      "author": "shangxueink",
+      "artifact": {
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-steam-friend-status-v1.0.4/aurabot-plugin-steam-friend-status-v1.0.4.zip",
+        "sha256": "218fce6e6f98e80747da4c36e7f57a3f5e60d49f4d6f64bb4aa9a57fb3cde179",
+        "size": 13493,
+        "mirror": "artifacts/218fce6e6f98e80747da4c36e7f57a3f5e60d49f4d6f64bb4aa9a57fb3cde179.zip"
+      },
+      "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/steam-friend-status/package.json",
+      "verified": false
+    },
+    {
       "id": "shangxueink/tell-owner",
       "owner": "shangxueink",
       "name": "tell-owner",
@@ -591,7 +703,7 @@
       "size": 19010,
       "sha256": "971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/xiaohui/xiaohui.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2/data/personas/xiaohui/xiaohui.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/d051da627f8585dd5e834390404a4419a69f42b2/data/personas/xiaohui/xiaohui.md"
     },
     {
       "id": "alice",
@@ -612,7 +724,7 @@
       "size": 16276,
       "sha256": "a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/alice/alice.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2/data/personas/alice/alice.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/d051da627f8585dd5e834390404a4419a69f42b2/data/personas/alice/alice.md"
     }
   ],
   "scripts": [
@@ -628,7 +740,7 @@
         "实用工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/bv-parse.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2/data/scripts/bv-parse.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/d051da627f8585dd5e834390404a4419a69f42b2/data/scripts/bv-parse.js",
       "mirror": "artifacts/eec86d15d9768cc7e7df8e8233c27a2f5897631e856bad870b7228c222add1ea.js",
       "size": 10469,
       "sha256": "eec86d15d9768cc7e7df8e8233c27a2f5897631e856bad870b7228c222add1ea"
@@ -644,7 +756,7 @@
         "基础工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/ping.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2/data/scripts/ping.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/d051da627f8585dd5e834390404a4419a69f42b2/data/scripts/ping.js",
       "mirror": "artifacts/9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313.js",
       "size": 690,
       "sha256": "9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313"
@@ -660,7 +772,7 @@
         "效率工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/remind.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2/data/scripts/remind.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/d051da627f8585dd5e834390404a4419a69f42b2/data/scripts/remind.js",
       "mirror": "artifacts/6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775.js",
       "size": 1361,
       "sha256": "6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775"
