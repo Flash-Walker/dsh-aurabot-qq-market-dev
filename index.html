@@ -8,362 +8,162 @@
 <link rel="icon" href="data:,">
 <style>:root {
   color-scheme: light dark;
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #f6f6f7;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #f6f6f7;
-  --vp-c-text-1: #3c3c43;
-  --vp-c-text-2: #67676c;
-  --vp-c-text-3: #929295;
-  --vp-c-divider: #e2e2e3;
-  --vp-c-border: #c2c2c4;
-  --vp-c-brand-1: #3451b2;
-  --vp-c-brand-2: #3a5ccc;
-  --vp-c-brand-3: #5672cd;
-  --vp-c-brand-soft: rgba(100, 108, 255, 0.14);
-  --vp-c-default-soft: rgba(142, 150, 170, 0.14);
-  --vp-c-success-1: #18794e;
-  --vp-c-success-soft: rgba(16, 185, 129, 0.14);
-  --vp-shadow-2: 0 3px 12px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.07);
-  --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
-  --ball-fill: #3451b2;
-  --ball-fill-hover: #3a5ccc;
+  --bg: #f7f8fa;
+  --card: #fff;
+  --ink: #172030;
+  --muted: #596779;
+  --line: #e1e5e9;
+  --accent: #087b80;
+  --tint: #e6f4f4;
+  --ball-fill: #087b80;
+  --ball-fill-hover: #056469;
+  --vp-shadow-2: 0 3px 12px #0001;
+  --vp-shadow-3: 0 6px 18px #0002;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --vp-c-bg: #1b1b1f;
-    --vp-c-bg-alt: #161618;
-    --vp-c-bg-elv: #202127;
-    --vp-c-bg-soft: #202127;
-    --vp-c-text-1: #dfdfd6;
-    --vp-c-text-2: #98989f;
-    --vp-c-text-3: #6a6a71;
-    --vp-c-divider: #2e2e32;
-    --vp-c-border: #3c3f44;
-    --vp-c-brand-1: #a8b1ff;
-    --vp-c-brand-2: #5c73e7;
-    --vp-c-brand-3: #3e63dd;
-    --vp-c-brand-soft: rgba(100, 108, 255, 0.16);
-    --vp-c-default-soft: rgba(101, 117, 133, 0.16);
-    --vp-c-success-1: #3dd68c;
-    --vp-c-success-soft: rgba(16, 185, 129, 0.16);
-    --ball-fill: #3e63dd;
-    --ball-fill-hover: #5c73e7;
+    --bg: #15171b;
+    --card: #20242b;
+    --ink: #edf0f5;
+    --muted: #adb8c7;
+    --line: #383e47;
+    --accent: #6ad6d5;
+    --tint: #163c40;
   }
 }
-html.dark {
-  --vp-c-bg: #1b1b1f;
-  --vp-c-bg-alt: #161618;
-  --vp-c-bg-elv: #202127;
-  --vp-c-bg-soft: #202127;
-  --vp-c-text-1: #dfdfd6;
-  --vp-c-text-2: #98989f;
-  --vp-c-text-3: #6a6a71;
-  --vp-c-divider: #2e2e32;
-  --vp-c-border: #3c3f44;
-  --vp-c-brand-1: #a8b1ff;
-  --vp-c-brand-2: #5c73e7;
-  --vp-c-brand-3: #3e63dd;
-  --vp-c-brand-soft: rgba(100, 108, 255, 0.16);
-  --vp-c-default-soft: rgba(101, 117, 133, 0.16);
-  --vp-c-success-1: #3dd68c;
-  --vp-c-success-soft: rgba(16, 185, 129, 0.16);
-  --ball-fill: #3e63dd;
-  --ball-fill-hover: #5c73e7;
-}
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   margin: 0;
-  padding: 32px 24px 72px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
-  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
 }
-.wrap { max-width: 1200px; margin: 0 auto; }
-#market-nav { display: flex; gap: 8px; margin-bottom: 16px; }
-#market-nav a { padding: 5px 12px; border-radius: 8px; }
-#market-nav a[aria-current] { background: var(--vp-c-brand-soft); font-weight: 600; }
-#personas { margin-top: 12px; }
-body.persona-view .wrap > .report, body.persona-view .foot, body.persona-view .top .meta { display: none; }
-.persona-view .wrap { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; }
-.persona-view .top, .persona-view #market-nav { margin: 0; min-height: 44px; }
-.persona-view .top h1 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
-.persona-view .top h1 em { display: none; }
-.persona-view #market-nav { justify-self: end; align-items: flex-start; gap: 4px; }
-.persona-view #market-nav a { font-size: 14px; color: var(--vp-c-text-2); }
-.persona-view #market-nav a[aria-current] { background: var(--vp-c-text-1); color: var(--vp-c-bg); }
-.persona-view #personas { margin: 0; padding-top: 22px; border-top: 1px solid var(--vp-c-divider); grid-column: 1 / -1; scroll-margin-top: 110px; }
-a { color: var(--vp-c-brand-1); text-decoration: none; }
-a:hover { color: var(--vp-c-brand-2); text-decoration: underline; }
-code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+.wrap { max-width: 1320px; padding: 26px clamp(14px, 3vw, 40px) 60px; margin: auto; }
+h1,h2,h3,p { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { color: inherit; font: inherit; border: 0; padding: 0; background: none; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.top { margin-bottom: 22px; }
-.top h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
-.top h1 em { font-style: normal; color: var(--vp-c-brand-1); }
-.meta { margin: 0; color: var(--vp-c-text-2); font-size: 13.5px; }
-.meta .dot { color: var(--vp-c-text-3); margin: 0 6px; }
-.meta .stamp { font-variant-numeric: tabular-nums; }
+#market-nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 26px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+#market-nav a {
+  font-size: clamp(18px, 4.8vw, 28px);
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  padding-bottom: 12px;
+  margin-bottom: -1px;
+  text-decoration: none;
+}
+#market-nav a:hover { color: var(--accent); }
+#market-nav [aria-current] { color: var(--ink); border-color: var(--accent); }
 
-.toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+.toolbar, .card, .ps-detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+.toolbar { display: grid; gap: 16px; }
+header, .filters, #results, .pager, #categories, .sort, .search, .pills, footer {
   display: flex;
   align-items: center;
-  gap: 14px;
   flex-wrap: wrap;
-  padding: 10px 0;
-  margin-bottom: 16px;
-  background: var(--vp-c-bg);
-  border-bottom: 1px solid var(--vp-c-divider);
+  gap: 8px;
 }
-.toolbar-label { font-size: 13px; color: var(--vp-c-text-2); }
-.toolbar-label b { color: var(--vp-c-text-1); font-weight: 600; }
-.toolbar .spacer { flex: 1 1 auto; }
-
+header > div { margin-right: auto; }
+h1 { font-size: 18px; }
+.meta, #results { color: var(--muted); font-size: 13px; }
+.filters { gap: 14px; }
 .search {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  flex: 1 1 360px;
-  max-width: 720px;
-  min-width: 210px;
-  padding: 5px 10px 5px 32px;
-  background: var(--vp-c-bg-alt);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  flex: 1 1 250px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 12px;
   cursor: text;
-  transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
-.search:focus-within {
-  border-color: var(--vp-c-brand-2);
-  background: var(--vp-c-bg);
-  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint); }
+.icon { width: 18px; color: var(--muted); }
+#search { flex: 1 1 140px; min-width: 0; outline: none; }
+#search::placeholder { color: var(--muted); }
+#chips { display: contents; }
+.chip { display: inline-flex; gap: 6px; align-items: center; padding: 1px 8px; border-radius: 8px; background: var(--tint); color: var(--accent); }
+.chip-x, #clear { font-size: 18px; min-width: 20px; }
+.sort button, #categories button, .pager button, .primary {
+  border: 1px solid var(--line);
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-weight: 500;
 }
-.search .icon {
-  position: absolute;
-  left: 10px;
-  top: 9px;
-  width: 15px;
-  height: 15px;
-  color: var(--vp-c-text-3);
-  pointer-events: none;
+button:hover:not(:disabled), .pager .is-active, button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
 }
-.search input {
-  flex: 1 1 120px;
-  min-width: 88px;
-  width: auto;
-  font: inherit;
-  font-size: 13.5px;
-  color: var(--vp-c-text-1);
-  background: transparent;
-  border: none;
-  padding: 2px 0;
-  outline: none;
-}
-.search input::placeholder { color: var(--vp-c-text-3); }
-.chips { display: contents; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 22px;
-  padding: 0 3px 0 8px;
-  border-radius: 6px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 12.5px;
-  line-height: 1;
-  white-space: nowrap;
-  animation: chip-in .16s ease;
-}
-@keyframes chip-in {
-  from { opacity: 0; transform: scale(.88); }
-  to { opacity: 1; transform: none; }
-}
-.chip-x {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 13px;
-  line-height: 1;
-  padding: 0 3px;
-  border-radius: 4px;
-  cursor: pointer;
-  opacity: .6;
-}
-.chip-x:hover { opacity: 1; background: var(--vp-c-brand-1); color: var(--vp-c-bg-elv); }
-
-.pager { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.pager button {
-  font: inherit;
-  font-size: 13px;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 9px;
-  color: var(--vp-c-text-2);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.pager button:hover:not(:disabled) { background: var(--vp-c-default-soft); color: var(--vp-c-text-1); }
-.pager button:disabled { opacity: 0.35; cursor: default; }
-.pager button.is-active {
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  border-color: transparent;
-  font-weight: 600;
-}
-.pager .gap { color: var(--vp-c-text-3); padding: 0 2px; font-size: 13px; }
-.pager-bottom { justify-content: center; margin-top: 26px; }
+button:disabled { opacity: .55; cursor: default; }
+#results { margin: 16px 2px 12px; justify-content: space-between; }
+#pager-bottom { justify-content: center; margin-top: 24px; }
+#no-match { text-align: center; color: var(--muted); padding: 48px 0; }
 
 .grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-  scroll-margin-top: 64px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
 }
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px 18px 14px;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  transition: border-color 0.2s;
-}
-.card:hover { border-color: var(--vp-c-border); }
-.card[hidden] { display: none; }
-.card-head { display: flex; gap: 10px; align-items: flex-start; }
-.badge {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 15px;
-  font-weight: 600;
-}
-.card-title { min-width: 0; }
-.card-title h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.ident { font-size: 11.5px; color: var(--vp-c-text-3); }
+.card { display: flex; flex-direction: column; gap: 6px; }
+.card h2, .card h3 { font-size: 16px; font-weight: 700; }
+.card h3 a { color: inherit; }
+.desc { margin: 6px 0; }
+.pills:empty { display: none; }
+.pills span { font-size: 12px; border-radius: 6px; background: var(--bg); color: var(--muted); padding: 2px 8px; }
+footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
+.primary { background: #087b80; color: #fff; border-color: transparent; border-radius: 9px; }
+.primary:hover { background: #056469; text-decoration: none; }
 .owner {
-  border: none;
-  background: none;
-  padding: 0;
-  font: inherit;
-  color: var(--vp-c-brand-1);
-  cursor: pointer;
-  border-radius: 3px;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
 }
-.owner:hover { text-decoration: underline; }
-.owner:focus-visible { outline: 2px solid var(--vp-c-brand-2); outline-offset: 2px; }
-.desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.desc-empty { font-style: italic; opacity: 0.7; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.pill {
-  font-size: 11.5px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
-  white-space: nowrap;
-}
-.pill-brand { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-.pill-ok { background: var(--vp-c-success-soft); color: var(--vp-c-success-1); }
-.card-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: 12.5px;
-  color: var(--vp-c-text-3);
+.owner img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.owner:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+.report { overflow-x: auto; }
+@media (max-width: 620px) {
+  .wrap { padding-top: 16px; }
+  .toolbar,.card,.ps-detail { padding: 15px; }
+  .toolbar, .filters { gap: 12px; }
+  #categories, .pager { gap: 5px; }
+  #categories button, .pager button, .sort button { padding: 5px 9px; font-size: 13px; }
 }
 
-.menu { position: relative; }
-.menu > summary {
-  list-style: none;
-  cursor: pointer;
-  width: 28px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  letter-spacing: 1px;
-  line-height: 1;
-  user-select: none;
-}
-.menu > summary::-webkit-details-marker { display: none; }
-.menu > summary:hover { background: var(--vp-c-bg-alt); color: var(--vp-c-text-1); }
-.menu[open] > summary { background: var(--vp-c-default-soft); color: var(--vp-c-text-1); }
-.menu-pop {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 6px);
-  z-index: 30;
-  min-width: 220px;
-  padding: 6px;
-  background: var(--vp-c-bg-elv);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  box-shadow: var(--vp-shadow-3);
-}
-.menu-pop a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  color: var(--vp-c-text-1);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.menu-pop a:hover { background: var(--vp-c-default-soft); text-decoration: none; }
-.menu-size { color: var(--vp-c-text-3); font-size: 12px; }
-
-.report { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--vp-c-divider); }
+.report { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); }
 .report-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .report-head h2 { margin: 0; font-size: 17px; }
-.report-counts { font-size: 13px; color: var(--vp-c-text-2); }
+.report-counts { font-size: 13px; color: var(--muted); }
 .report-block { margin-top: 12px; }
 .report-block > summary {
   cursor: pointer;
   font-size: 13.5px;
-  color: var(--vp-c-text-2);
+  color: var(--muted);
   padding: 4px 0;
 }
-.report-block > summary:hover { color: var(--vp-c-text-1); }
+.report-block > summary:hover { color: var(--ink); }
 .report-table {
   width: 100%;
   margin-top: 8px;
@@ -373,18 +173,18 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
 .report-table th, .report-table td {
   text-align: left;
   padding: 6px 10px;
-  border-bottom: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
-.report-table th { color: var(--vp-c-text-3); font-weight: 500; font-size: 12px; }
-.report-table td.why { color: var(--vp-c-text-2); }
+.report-table th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.report-table td.why { color: var(--muted); }
 .report-table td.src { text-align: right; white-space: nowrap; }
-.report-clean { margin: 12px 0 0; font-size: 13.5px; color: var(--vp-c-text-2); }
+.report-clean { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
 .report-link { margin: 14px 0 0; font-size: 13px; }
 
-.empty { color: var(--vp-c-text-2); font-size: 14px; }
-.nomatch { color: var(--vp-c-text-2); font-size: 14px; margin: 8px 0 0; }
-.foot { margin-top: 40px; font-size: 12.5px; color: var(--vp-c-text-3); }
+.empty { color: var(--muted); font-size: 14px; }
+.nomatch { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--muted); }
 .foot code { font-size: 12px; }
 .ball {
   position: fixed;
@@ -394,10 +194,10 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   width: 56px;
   height: 56px;
   padding: 0;
-  border: 1px solid var(--vp-c-border);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--vp-c-bg-elv);
-  color: var(--vp-c-text-2);
+  background: var(--card);
+  color: var(--muted);
   box-shadow: var(--vp-shadow-2);
   cursor: default;
   opacity: 0;
@@ -424,10 +224,10 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   transform: rotate(-90deg);
   transition: opacity .2s ease;
 }
-.ball-track { fill: none; stroke: var(--vp-c-border); stroke-width: 3; opacity: .55; }
+.ball-track { fill: none; stroke: var(--line); stroke-width: 3; opacity: .55; }
 .ball-bar {
   fill: none;
-  stroke: var(--vp-c-brand-1);
+  stroke: var(--accent);
   stroke-width: 3;
   stroke-linecap: round;
   transition: stroke-dashoffset .16s linear;
@@ -440,7 +240,7 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   place-items: center;
   transition: opacity .18s ease, transform .24s cubic-bezier(.34, 1.36, .64, 1);
 }
-.ball-pct { font-size: 12px; font-weight: 600; color: var(--vp-c-text-1); font-variant-numeric: tabular-nums; }
+.ball-pct { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ball-arrow { font-size: 19px; opacity: 0; transform: translateY(7px) scale(.6); }
 .ball.is-top .ball-pct { opacity: 0; transform: scale(.7); }
 .ball.is-top .ball-arrow { opacity: 1; transform: none; }
@@ -454,79 +254,50 @@ code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, mo
   .ball, .ball-pct, .ball-arrow, .ball-ring, .ball-bar { transition: none; }
 }
 
-.embed body, body.embed { padding: 16px 14px 40px; }
-body.embed .top h1 { font-size: 20px; }
-body.embed .report { margin-top: 28px; }
-
-@media (max-width: 620px) {
-  body { padding: 20px 14px 56px; }
-  .toolbar { gap: 10px; }
+.ps-heading, .ps-reference-images {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
 }
-
-.persona-square {
-  --ps-ink: var(--ab-text, var(--vp-c-text-1, #232528));
-  --ps-paper: var(--ab-card, var(--vp-c-bg, #fff));
-  --ps-muted: var(--ab-sub, var(--vp-c-text-2, #61646a));
-  --ps-line: var(--ab-line-2, var(--vp-c-divider, #dedfe3));
-  --ps-soft: var(--ab-card-2, var(--vp-c-bg-soft, #f5f5f7));
-  color: var(--ps-ink); min-width: 0; font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+.ps-ident { margin-right: auto; }
+.ps-ident code { color: var(--muted); }
+.ps-reference-images img {
+  max-width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 10px;
 }
-.persona-square [hidden] { display: none !important; }
-.ps-heading, .ps-head, .ps-foot, .ps-tools, .ps-tags, .ps-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ps-heading { justify-content: space-between; margin: 4px 0 18px; }
-.persona-square .ps-heading h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em; color: inherit; }
-.ps-tools { margin-bottom: 20px; }
-.persona-square .ps-search {
-  color: var(--ps-ink); background: var(--ps-paper); border: 1px solid var(--ps-line); border-radius: 9px;
-  font: inherit; padding: 9px 12px; min-width: 0; box-sizing: border-box;
+.ps-raw {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 12px;
+  margin: 20px 0 0;
+  font: inherit;
+  line-height: 1.8;
+  white-space: pre-wrap;
 }
-.ps-search { flex: 1 1 210px; }
-.ps-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 320px),1fr)); gap: 18px; }
-.persona-square .ps-card {
-  display: flex; flex-direction: column; gap: 14px; padding: clamp(16px, 2vw, 24px); margin: 0;
-  min-width: 0; border: 1px solid var(--ps-line); border-radius: 15px; background: var(--ps-paper); color: var(--ps-ink);
-}
-.ps-head { flex-wrap: nowrap; }
-.ps-ident { min-width: 0; flex: 1; }
-.ps-ident h3, .ps-ident code { overflow-wrap: anywhere; }
-.persona-square .ps-ident h3 { margin: 0; font-size: 19px; letter-spacing: -.025em; line-height: 1.4; }
-.ps-ident code { font: 12px/1.5 ui-monospace, monospace; color: var(--ps-muted); }
-.persona-square .ps-title { font: inherit; color: inherit; text-align: left; background: transparent; padding: 0; border: 0; text-decoration: none; cursor: pointer; }
-.persona-square .ps-title:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ps-status, .ps-size { font-size: 12px; color: var(--ps-muted); }
-.ps-status.active { font-weight: 600; color: var(--ps-ink); }
-.persona-square .ps-desc { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ps-muted); overflow-wrap: anywhere; }
-.ps-tags { gap: 6px; margin-top: auto; }
-.ps-tag { border: 1px solid var(--ps-line); border-radius: 6px; padding: 1px 7px; font-size: 12px; color: var(--ps-muted); overflow-wrap: anywhere; }
-.ps-foot { justify-content: space-between; border-top: 1px solid var(--ps-line); padding-top: 12px; }
-.ps-actions { gap: 8px; }
-.persona-square .ps-link, .persona-square .ps-button { line-height: 1.6; font-family: inherit; font-size: 13px; font-weight: 550; cursor: pointer; }
-.persona-square .ps-link { border: 0; background: transparent; padding: 6px 0; color: var(--ps-ink); text-decoration: underline; text-decoration-color: var(--ps-line); text-underline-offset: 4px; }
-.persona-square .ps-button { display: inline-block; border: 1px solid var(--ps-line); border-radius: 8px; background: var(--ps-paper); color: var(--ps-ink); padding: 6px 12px; text-decoration: none; }
-.persona-square .ps-button.primary { background: var(--ps-ink); color: var(--ps-paper); border-color: transparent; }
-.persona-square button:disabled { opacity: .55; cursor: default; }
-.persona-square :is(a,button,input,select,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.ps-detail { max-width: 80ch; margin: 0 auto; }
-.ps-detail .ps-heading { margin-top: 18px; align-items: start; }
-.persona-square .ps-raw { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ps-ink); background: var(--ps-soft); border-radius: 9px; padding: clamp(14px, 3vw, 26px); font: 14px/1.8 ui-monospace, monospace; }
-@media(max-width:500px) { .ps-tools { gap: 8px; } .ps-search { flex-basis: 155px; } .ps-grid { gap: 12px; } }
-.ps-reference-images:not([hidden]) { display: flex; gap: 10px; height: clamp(72px, 16vh, 128px); overflow-x: auto; }
-.ps-reference-images img { height: 100%; width: 148px; max-width: 100%; flex: none; object-fit: contain; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <h1>AuraBot <em>插件市场</em></h1>
-    <p class="meta">
-      收录 17 个插件<span class="dot">·</span>生成于
-      <time class="stamp" datetime="2026-12-13T10:40:34.850Z" data-iso="2026-12-13T10:40:34.850Z" title="2026-12-13T10:40:34.850Z">2026-12-13 18:40:34 (GMT+8)</time><span class="dot">·</span><a href="./market.json">market.json</a>
-    </p>
-  </header>
+  <nav id="market-nav" aria-label="市场切换">
+    <a href="#plugins" aria-current="page">插件市场</a>
+    <a href="#scripts">脚本市场</a>
+    <a href="#personas">人格市场</a>
+  </nav>
 
-  <nav id="market-nav" aria-label="市场分类"><a href="#plugins">插件市场</a><a href="#personas">人格市场</a><a href="#scripts">脚本市场</a></nav>
-  <section id="plugins" aria-label="插件市场">
-  <div class="toolbar">
+  <section class="toolbar" aria-label="搜索与筛选">
+    <header>
+      <div>
+        <h1>搜索与筛选</h1>
+        <p class="meta">此数据最后更新于 <time datetime="2026-12-13T11:17:00.352Z" data-iso="2026-12-13T11:17:00.352Z" title="2026-12-13T11:17:00.352Z">2026-12-13 19:17:00 (GMT+8)</time></p>
+      </div>
+      <a href="./market.json">market.json</a>
+      <a id="submit-persona" href="https://github.com/aureth-labs/dsh-aurabot-qq-market-dev#投稿人格" target="_blank" rel="noopener noreferrer" hidden>投稿人格 ↗</a>
+    </header>
+    <div class="filters">
     <div class="search" id="search-box">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
@@ -534,492 +305,452 @@ body.embed .report { margin-top: 28px; }
       </svg>
       <span class="chips" id="chips"></span>
       <input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false"
-        placeholder="搜插件名、简介或标签，回车确认" aria-label="搜索插件">
+        placeholder="搜索插件或输入 author:用户名" aria-label="搜索插件">
+      <button type="button" id="clear" aria-label="清空搜索" hidden>×</button>
     </div>
-    <span class="toolbar-label" id="page-count">第 <b>1</b> / 1 页</span>
-    <span class="spacer"></span>
+      <div class="sort" id="sort">
+        <button type="button" aria-pressed="true">全部 17</button>
+        <button type="button" aria-pressed="false">最近更新</button>
+      </div>
+    </div>
+    <div id="categories" aria-label="插件分类">
+      <button type="button" data-category="" aria-pressed="true">全部分类</button>
+      <button type="button" data-category="social" aria-pressed="false">聊天互动</button><button type="button" data-category="tool" aria-pressed="false">工具</button><button type="button" data-category="service" aria-pressed="false">服务</button><button type="button" data-category="manage" aria-pressed="false">管理</button><button type="button" data-category="desktop" aria-pressed="false">桌面</button><button type="button" data-category="creative" aria-pressed="false">创作</button><button type="button" data-category="platform" aria-pressed="false">逛平台</button>
+    </div>
+  </section>
+  <div id="results">
+    <span id="page-count" role="status">共 17 个插件</span>
     <nav class="pager" id="pager-top" aria-label="翻页" hidden></nav>
   </div>
-
-  <p class="nomatch" id="no-match" hidden></p>
-  
-  <main class="grid" id="grid" data-page-size="24">
-    <article class="card" data-search="qq 回赞 shangxueink&#x2F;autolike autolike shangxueink 收到 qq 资料点赞时自动回赞，也可在聊天中请求模型点赞。 社交 social plugin network filesystem plugin-config qq onebot " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>QQ 回赞</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/autolike</code>
-        </div>
-      </div>
+  <p id="no-match" hidden></p>
+  <main id="catalog" data-page-size="24">
+  <section id="plugins" class="grid" aria-label="插件市场">
+    <article class="card" data-search="QQ 回赞 shangxueink&#x2F;autolike autolike shangxueink shangxueink 收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+      <h2>QQ 回赞</h2>
+      <p class="meta">v1.2.0 · 聊天互动 · shangxueink&#x2F;autolike</p>
+      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">qq</span><span class="pill">onebot</span>
+        <span>qq</span><span>onebot</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.2.0</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;autolike&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.2.0&#x2F;aurabot-plugin-autolike-v1.2.0.zip" download>下载 ZIP<span class="menu-size">6.9 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.2.0&#x2F;aurabot-plugin-autolike-v1.2.0.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;autolike&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">6.9 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="查余额 shangxueink&#x2F;balance balance shangxueink 在受信任的私聊里查询 deepseek 官方和中转站账户余额。 工具 tool plugin network plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">工</span>
-        <div class="card-title">
-          <h2>查余额</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/balance</code>
-        </div>
-      </div>
+    <article class="card" data-search="查余额 shangxueink&#x2F;balance balance shangxueink shangxueink 在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。 工具 tool plugin  联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+      <h2>查余额</h2>
+      <p class="meta">v1.0.4 · 工具 · shangxueink&#x2F;balance</p>
+      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">工具</span>
-        <span class="pill">network</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.0.4</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;balance&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-balance-v1.0.4&#x2F;aurabot-plugin-balance-v1.0.4.zip" download>下载 ZIP<span class="menu-size">6.4 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-balance-v1.0.4&#x2F;aurabot-plugin-balance-v1.0.4.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;balance&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">6.4 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="哔哩哔哩 shangxueink&#x2F;bilibili bilibili shangxueink 按关键词搜索 b 站视频，查看分 p、字幕和热评 社交 social plugin network filesystem plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>哔哩哔哩</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/bilibili</code>
-        </div>
-      </div>
+    <article class="card" data-search="哔哩哔哩 shangxueink&#x2F;bilibili bilibili shangxueink  按关键词搜索 B 站视频，查看分 P、字幕和热评 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>哔哩哔哩</h2>
+      <p class="meta">v2.0.1 · 聊天互动 · shangxueink&#x2F;bilibili</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">按关键词搜索 B 站视频，查看分 P、字幕和热评</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-v2.0.1&#x2F;aurabot-plugin-bilibili-v2.0.1.zip" download>下载 ZIP<span class="menu-size">13.4 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-v2.0.1&#x2F;aurabot-plugin-bilibili-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">13.4 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="网上冲浪 shangxueink&#x2F;bilibili-browse bilibili-browse shangxueink 指定一个机器人按人格兴趣浏览 b 站、小黑盒和红果短剧，结合好感度和话题选择私聊或白名单群分享 社交 social plugin network filesystem plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>网上冲浪</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/bilibili-browse</code>
-        </div>
-      </div>
+    <article class="card" data-search="网上冲浪 shangxueink&#x2F;bilibili-browse bilibili-browse shangxueink  指定一个机器人按人格兴趣浏览 B 站、小黑盒和红果短剧，结合好感度和话题选择私聊或白名单群分享 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+      <h2>网上冲浪</h2>
+      <p class="meta">v1.2.1 · 聊天互动 · shangxueink&#x2F;bilibili-browse</p>
+      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">指定一个机器人按人格兴趣浏览 B 站、小黑盒和红果短剧，结合好感度和话题选择私聊或白名单群分享</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.2.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-browse&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-browse-v1.2.1&#x2F;aurabot-plugin-bilibili-browse-v1.2.1.zip" download>下载 ZIP<span class="menu-size">53.3 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-browse-v1.2.1&#x2F;aurabot-plugin-bilibili-browse-v1.2.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-browse&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">53.3 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="jsonl 数据库 shangxueink&#x2F;database-jsonl database-jsonl shangxueink 以 jsonl 事务日志保存 aurabot 插件数据。支持与 sqlite 校验迁移。 管理 manage service 服务 filesystem * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">管</span>
-        <div class="card-title">
-          <h2>JSONL 数据库</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/database-jsonl</code>
-        </div>
-      </div>
+    <article class="card" data-search="JSONL 数据库 shangxueink&#x2F;database-jsonl database-jsonl shangxueink  以 JSONL 事务日志保存 AuraBot 插件数据。支持与 SQLite 校验迁移。 服务 · 管理 manage service  读写本机文件 filesystem * 全平台 " data-categories="service manage " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>JSONL 数据库</h2>
+      <p class="meta">v3.0.7 · 服务 · 管理 · shangxueink&#x2F;database-jsonl</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">以 JSONL 事务日志保存 AuraBot 插件数据。支持与 SQLite 校验迁移。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">管理</span>
-        <span class="pill">服务</span><span class="pill">filesystem</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v3.0.7</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;database-jsonl&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-database-jsonl-v3.0.7&#x2F;aurabot-plugin-database-jsonl-v3.0.7.zip" download>下载 ZIP<span class="menu-size">3.1 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：读写本机文件</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-database-jsonl-v3.0.7&#x2F;aurabot-plugin-database-jsonl-v3.0.7.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;database-jsonl&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">3.1 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="操作设备 shangxueink&#x2F;device-control device-control shangxueink 供主人在私聊通过截图操作 windows、linux 桌面或 adb 安卓设备。 桌面 desktop plugin process filesystem plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">桌</span>
-        <div class="card-title">
-          <h2>操作设备</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/device-control</code>
-        </div>
-      </div>
+    <article class="card" data-search="操作设备 shangxueink&#x2F;device-control device-control shangxueink shangxueink 供主人在私聊通过截图操作 Windows、Linux 桌面或 ADB 安卓设备。 桌面 desktop plugin  启动其他程序、读写本机文件、读写插件配置（含账号 Cookie） process filesystem plugin-config * 全平台 " data-categories="desktop " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>操作设备</h2>
+      <p class="meta">v1.0.3 · 桌面 · shangxueink&#x2F;device-control</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">供主人在私聊通过截图操作 Windows、Linux 桌面或 ADB 安卓设备。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">桌面</span>
-        <span class="pill">process</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.0.3</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;device-control&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-device-control-v1.0.3&#x2F;aurabot-plugin-device-control-v1.0.3.zip" download>下载 ZIP<span class="menu-size">7.0 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：启动其他程序、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-device-control-v1.0.3&#x2F;aurabot-plugin-device-control-v1.0.3.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;device-control&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">7.0 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink 用指定的表情回应当前 qq 或 onebot 群聊中的一条消息。 社交 social plugin network qq onebot " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>表情回应</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/emoji-react</code>
-        </div>
-      </div>
+    <article class="card" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink shangxueink 用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。 聊天互动 social plugin 社交 联网 network qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+      <h2>表情回应</h2>
+      <p class="meta">v1.0.4 · 聊天互动 · shangxueink&#x2F;emoji-react</p>
+      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">qq</span><span class="pill">onebot</span>
+        <span>qq</span><span>onebot</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.0.4</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;emoji-react&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-emoji-react-v1.0.4&#x2F;aurabot-plugin-emoji-react-v1.0.4.zip" download>下载 ZIP<span class="menu-size">3.5 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-emoji-react-v1.0.4&#x2F;aurabot-plugin-emoji-react-v1.0.4.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;emoji-react&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">3.5 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="谁提到了我 shangxueink&#x2F;mentions-catchup mentions-catchup shangxueink 记录本群提及历史，按用户查询、引用原消息。 社交 social plugin filesystem plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>谁提到了我</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/mentions-catchup</code>
-        </div>
-      </div>
+    <article class="card" data-search="谁提到了我 shangxueink&#x2F;mentions-catchup mentions-catchup shangxueink shangxueink 记录本群提及历史，按用户查询、引用原消息。 聊天互动 social plugin 社交 读写本机文件、读写插件配置（含账号 Cookie） filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+      <h2>谁提到了我</h2>
+      <p class="meta">v1.0.4 · 聊天互动 · shangxueink&#x2F;mentions-catchup</p>
+      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">记录本群提及历史，按用户查询、引用原消息。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v1.0.4</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;mentions-catchup&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-mentions-catchup-v1.0.4&#x2F;aurabot-plugin-mentions-catchup-v1.0.4.zip" download>下载 ZIP<span class="menu-size">4.9 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-mentions-catchup-v1.0.4&#x2F;aurabot-plugin-mentions-catchup-v1.0.4.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;mentions-catchup&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">4.9 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="指令切换模型 shangxueink&#x2F;model-switch model-switch shangxueink 主人通过聊天指令查看、切换或恢复当前会话的模型。 工具 tool plugin plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">工</span>
-        <div class="card-title">
-          <h2>指令切换模型</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/model-switch</code>
-        </div>
-      </div>
+    <article class="card" data-search="指令切换模型 shangxueink&#x2F;model-switch model-switch shangxueink shangxueink 主人通过聊天指令查看、切换或恢复当前会话的模型。 工具 tool plugin  读写插件配置（含账号 Cookie） plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>指令切换模型</h2>
+      <p class="meta">v2.0.1 · 工具 · shangxueink&#x2F;model-switch</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">主人通过聊天指令查看、切换或恢复当前会话的模型。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">工具</span>
-        <span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;model-switch&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-model-switch-v2.0.1&#x2F;aurabot-plugin-model-switch-v2.0.1.zip" download>下载 ZIP<span class="menu-size">2.9 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-model-switch-v2.0.1&#x2F;aurabot-plugin-model-switch-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;model-switch&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">2.9 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="新年配色方案 shangxueink&#x2F;new-year-themes new-year-themes shangxueink 为控制台添加朱砂春联和元宵灯市两套春节配色。 创作 creative plugin * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">创</span>
-        <div class="card-title">
-          <h2>新年配色方案</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/new-year-themes</code>
-        </div>
-      </div>
+    <article class="card" data-search="新年配色方案 shangxueink&#x2F;new-year-themes new-year-themes shangxueink  为控制台添加朱砂春联和元宵灯市两套春节配色。 创作 creative plugin   * 全平台 " data-categories="creative " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>新年配色方案</h2>
+      <p class="meta">v2.0.6 · 创作 · shangxueink&#x2F;new-year-themes</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">为控制台添加朱砂春联和元宵灯市两套春节配色。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">创作</span>
-        <span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.6</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;new-year-themes&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-new-year-themes-v2.0.6&#x2F;aurabot-plugin-new-year-themes-v2.0.6.zip" download>下载 ZIP<span class="menu-size">1.9 KB</span></a>
-          </div>
-        </details>
-      </div>
+      
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-new-year-themes-v2.0.6&#x2F;aurabot-plugin-new-year-themes-v2.0.6.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;new-year-themes&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">1.9 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="语音点歌 shangxueink&#x2F;playmusic playmusic shangxueink 搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 mp3 文件。 社交 social plugin filesystem network process * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>语音点歌</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/playmusic</code>
-        </div>
-      </div>
+    <article class="card" data-search="语音点歌 shangxueink&#x2F;playmusic playmusic shangxueink shangxueink 搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。 聊天互动 social plugin 社交 读写本机文件、联网、启动其他程序 filesystem network process * 全平台 " data-categories="social " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>语音点歌</h2>
+      <p class="meta">v2.0.1 · 聊天互动 · shangxueink&#x2F;playmusic</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">filesystem</span><span class="pill">network</span><span class="pill">process</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;playmusic&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-playmusic-v2.0.1&#x2F;aurabot-plugin-playmusic-v2.0.1.zip" download>下载 ZIP<span class="menu-size">21.6 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：读写本机文件、联网、启动其他程序</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-playmusic-v2.0.1&#x2F;aurabot-plugin-playmusic-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;playmusic&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">21.6 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="qq 工具箱 shangxueink&#x2F;qq-toolkit qq-toolkit shangxueink 权限 4 及以上可使用 qq 群管、资料、好友与入群申请工具。 社交 social plugin network filesystem plugin-config qq onebot " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>QQ 工具箱</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/qq-toolkit</code>
-        </div>
-      </div>
+    <article class="card" data-search="QQ 工具箱 shangxueink&#x2F;qq-toolkit qq-toolkit shangxueink  权限 4 及以上可使用 QQ 群管、资料、好友与入群申请工具。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>QQ 工具箱</h2>
+      <p class="meta">v2.0.1 · 聊天互动 · shangxueink&#x2F;qq-toolkit</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">权限 4 及以上可使用 QQ 群管、资料、好友与入群申请工具。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">qq</span><span class="pill">onebot</span>
+        <span>qq</span><span>onebot</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;qq-toolkit&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-qq-toolkit-v2.0.1&#x2F;aurabot-plugin-qq-toolkit-v2.0.1.zip" download>下载 ZIP<span class="menu-size">31.9 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-qq-toolkit-v2.0.1&#x2F;aurabot-plugin-qq-toolkit-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;qq-toolkit&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">31.9 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="qq 空间 shangxueink&#x2F;qzone qzone shangxueink 按 qq 机器人账号写空间日记、回复评论并浏览好友动态 社交 social plugin network filesystem plugin-config qq onebot " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>QQ 空间</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/qzone</code>
-        </div>
-      </div>
+    <article class="card" data-search="QQ 空间 shangxueink&#x2F;qzone qzone shangxueink  按 QQ 机器人账号写空间日记、回复评论并浏览好友动态 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>QQ 空间</h2>
+      <p class="meta">v2.0.1 · 聊天互动 · shangxueink&#x2F;qzone</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">按 QQ 机器人账号写空间日记、回复评论并浏览好友动态</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">plugin-config</span><span class="pill">qq</span><span class="pill">onebot</span>
+        <span>qq</span><span>onebot</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;qzone&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-qzone-v2.0.1&#x2F;aurabot-plugin-qzone-v2.0.1.zip" download>下载 ZIP<span class="menu-size">50.1 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-qzone-v2.0.1&#x2F;aurabot-plugin-qzone-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;qzone&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">50.1 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="gif 图片倒放 shangxueink&#x2F;reverse-gif reverse-gif shangxueink 发送「倒放gif」后上传动图，通过 ffmpeg 倒放并以图片回复。 工具 tool plugin network filesystem process * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">工</span>
-        <div class="card-title">
-          <h2>GIF 图片倒放</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/reverse-gif</code>
-        </div>
-      </div>
+    <article class="card" data-search="GIF 图片倒放 shangxueink&#x2F;reverse-gif reverse-gif shangxueink shangxueink 发送「倒放GIF」后上传动图，通过 FFmpeg 倒放并以图片回复。 工具 tool plugin  联网、读写本机文件、启动其他程序 network filesystem process * 全平台 " data-categories="tool " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>GIF 图片倒放</h2>
+      <p class="meta">v2.0.7 · 工具 · shangxueink&#x2F;reverse-gif</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">发送「倒放GIF」后上传动图，通过 FFmpeg 倒放并以图片回复。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">工具</span>
-        <span class="pill">network</span><span class="pill">filesystem</span><span class="pill">process</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.7</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;reverse-gif&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-reverse-gif-v2.0.7&#x2F;aurabot-plugin-reverse-gif-v2.0.7.zip" download>下载 ZIP<span class="menu-size">6.3 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、读写本机文件、启动其他程序</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-reverse-gif-v2.0.7&#x2F;aurabot-plugin-reverse-gif-v2.0.7.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;reverse-gif&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">6.3 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="转告主人反馈 shangxueink&#x2F;tell-owner tell-owner shangxueink 群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人 社交 social plugin plugin-config filesystem network plugin-internals * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">社</span>
-        <div class="card-title">
-          <h2>转告主人反馈</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/tell-owner</code>
-        </div>
-      </div>
+    <article class="card" data-search="转告主人反馈 shangxueink&#x2F;tell-owner tell-owner shangxueink shangxueink 群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人 聊天互动 social plugin 社交 读写插件配置（含账号 Cookie）、读写本机文件、联网、使用插件内部接口 plugin-config filesystem network plugin-internals * 全平台 " data-categories="social " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>转告主人反馈</h2>
+      <p class="meta">v2.0.1 · 聊天互动 · shangxueink&#x2F;tell-owner</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">社交</span>
-        <span class="pill">plugin-config</span><span class="pill">filesystem</span><span class="pill">network</span><span class="pill">plugin-internals</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;tell-owner&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-tell-owner-v2.0.1&#x2F;aurabot-plugin-tell-owner-v2.0.1.zip" download>下载 ZIP<span class="menu-size">12.0 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：读写插件配置（含账号 Cookie）、读写本机文件、联网、使用插件内部接口</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-tell-owner-v2.0.1&#x2F;aurabot-plugin-tell-owner-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;tell-owner&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">12.0 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="网页搜索 shangxueink&#x2F;web-search web-search shangxueink 使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 ai。 工具 tool plugin network process plugin-config * " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">工</span>
-        <div class="card-title">
-          <h2>网页搜索</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/web-search</code>
-        </div>
-      </div>
+    <article class="card" data-search="网页搜索 shangxueink&#x2F;web-search web-search shangxueink shangxueink 使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 AI。 工具 tool plugin  联网、启动其他程序、读写插件配置（含账号 Cookie） network process plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>网页搜索</h2>
+      <p class="meta">v2.0.6 · 工具 · shangxueink&#x2F;web-search</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 AI。</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">工具</span>
-        <span class="pill">network</span><span class="pill">process</span><span class="pill">plugin-config</span><span class="pill">*</span>
+        <span>全平台</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.6</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;web-search&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-web-search-v2.0.6&#x2F;aurabot-plugin-web-search-v2.0.6.zip" download>下载 ZIP<span class="menu-size">5.0 KB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网、启动其他程序、读写插件配置（含账号 Cookie）</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-web-search-v2.0.6&#x2F;aurabot-plugin-web-search-v2.0.6.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;web-search&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">5.0 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="card" data-search="webqq shangxueink&#x2F;webqq webqq shangxueink 在控制台打开本机托管的 stapxs qq lite，连接你的 onebot 服务 平台 platform plugin network qq " data-owner="shangxueink">
-      <div class="card-head">
-        <span class="badge" aria-hidden="true">平</span>
-        <div class="card-title">
-          <h2>WebQQ</h2>
-          <code class="ident"><button class="owner" type="button" data-owner="shangxueink" title="只看 shangxueink 的插件">shangxueink</button>/webqq</code>
-        </div>
-      </div>
+    <article class="card" data-search="WebQQ shangxueink&#x2F;webqq webqq shangxueink  在控制台打开本机托管的 Stapxs QQ Lite，连接你的 OneBot 服务 逛平台 platform plugin  联网 network qq qq " data-categories="platform " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+      <h2>WebQQ</h2>
+      <p class="meta">v2.0.1 · 逛平台 · shangxueink&#x2F;webqq</p>
+      <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">在控制台打开本机托管的 Stapxs QQ Lite，连接你的 OneBot 服务</p>
-      
       <div class="pills">
-        <span class="pill pill-brand">平台</span>
-        <span class="pill">network</span><span class="pill">qq</span>
+        <span>qq</span>
         
       </div>
-      <div class="card-foot">
-        <span class="version">v2.0.1</span>
-        <details class="menu">
-          <summary aria-label="更多操作" title="更多操作">···</summary>
-          <div class="menu-pop">
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;webqq&#x2F;package.json" target="_blank" rel="noreferrer noopener">在 GitHub 查看 package.json</a>
-            <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-webqq-v2.0.1&#x2F;aurabot-plugin-webqq-v2.0.1.zip" download>下载 ZIP<span class="menu-size">5.8 MB</span></a>
-          </div>
-        </details>
-      </div>
+      <p class="meta">会用到：联网</p>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-webqq-v2.0.1&#x2F;aurabot-plugin-webqq-v2.0.1.zip" download>下载 ZIP</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;webqq&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
+        <span class="meta">5.8 MB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-  </main>
-
-  <nav class="pager pager-bottom" id="pager-bottom" aria-label="翻页" hidden></nav>
+    
   </section>
 
-  <section id="personas" class="persona-square">
-    <div id="persona-list">
-    <div class="ps-heading"><h2>人格市场</h2><a class="ps-button" href="https://github.com/aureth-labs/dsh-aurabot-qq-market-dev#投稿人格">投稿人格 ↗</a></div>
-    <div class="ps-tools">
-      <input class="ps-search" id="persona-search" type="search" placeholder="搜索名称、简介或标签…" aria-label="搜索人格" hidden>
-    </div>
-    <p id="persona-no-match" hidden>没有匹配的人格。</p>
-    <div class="ps-grid">
-    <article class="ps-card" data-id="xiaohui" data-persona="xiaohui 小绘精灵 《卡拉彼丘》的小绘精灵「星绘」——住在群里的软萌猫娘精灵，短句活泼、偶带喵尾，会撒娇也会认真关心人。 二次元 卡拉彼丘 猫娘 活泼 治愈 ">
-      <div class="ps-ident"><h3><a class="ps-title" href="#personas/xiaohui">小绘精灵</a></h3></div>
-      <p class="ps-desc">《卡拉彼丘》的小绘精灵「星绘」——住在群里的软萌猫娘精灵，短句活泼、偶带喵尾，会撒娇也会认真关心人。</p>
-      <div class="ps-tags"><span class="ps-tag">二次元</span><span class="ps-tag">卡拉彼丘</span><span class="ps-tag">猫娘</span><span class="ps-tag">活泼</span><span class="ps-tag">治愈</span></div>
+  <section id="scripts" class="grid" aria-label="脚本市场" hidden>
+    <article class="card" data-script-id="bv-parse" data-owner="shangxueink" data-search="bv-parse BV 号解析 自动解析 BV 号、哔哩哔哩视频链接或 b23.tv 短链，可保留分享标题并在链接后发送视频。 shangxueink 哔哩哔哩 链接解析 实用工具 ">
+      <h2>BV 号解析</h2>
+      <p class="meta">v1.2.0 · bv-parse.js</p>
+      <p class="desc">自动解析 BV 号、哔哩哔哩视频链接或 b23.tv 短链，可保留分享标题并在链接后发送视频。</p>
+      <div class="pills"><span>哔哩哔哩</span><span>链接解析</span><span>实用工具</span></div>
+      <footer>
+        <a class="primary" href="./artifacts&#x2F;eec86d15d9768cc7e7df8e8233c27a2f5897631e856bad870b7228c222add1ea.js" download="bv-parse.js">下载脚本</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+        <span class="meta">10.2 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
+    </article>
+    <article class="card" data-script-id="ping" data-owner="shangxueink" data-search="ping Ping 检测 发送 ping 指令快速检测机器人是否在线并能正常回复当前会话。 shangxueink 检测 基础工具 ">
+      <h2>Ping 检测</h2>
+      <p class="meta">v1.0.1 · ping.js</p>
+      <p class="desc">发送 ping 指令快速检测机器人是否在线并能正常回复当前会话。</p>
+      <div class="pills"><span>检测</span><span>基础工具</span></div>
+      <footer>
+        <a class="primary" href="./artifacts&#x2F;9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313.js" download="ping.js">下载脚本</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;ping.js" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+        <span class="meta">690 B</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
+    </article>
+    <article class="card" data-script-id="remind" data-owner="shangxueink" data-search="remind 定时提醒 在当前私聊或群聊中用指令设置几分钟后的定时文字提醒，随插件卸载自动清理。 shangxueink 提醒 效率工具 ">
+      <h2>定时提醒</h2>
+      <p class="meta">v1.0.1 · remind.js</p>
+      <p class="desc">在当前私聊或群聊中用指令设置几分钟后的定时文字提醒，随插件卸载自动清理。</p>
+      <div class="pills"><span>提醒</span><span>效率工具</span></div>
+      <footer>
+        <a class="primary" href="./artifacts&#x2F;6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775.js" download="remind.js">下载脚本</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;remind.js" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+        <span class="meta">1.3 KB</span>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
+    </article>
+    
+  </section>
+
+  <section id="personas" aria-label="人格市场" hidden>
+    <div id="persona-list" class="grid">
+    <article class="card" data-owner="shangxueink" data-id="xiaohui" data-persona="xiaohui 小绘精灵 《卡拉彼丘》的小绘精灵「星绘」——住在群里的软萌猫娘精灵，短句活泼、偶带喵尾，会撒娇也会认真关心人。 二次元 卡拉彼丘 猫娘 活泼 治愈 ">
+      <h3><a href="#personas/xiaohui">小绘精灵</a></h3>
+      <p class="meta">xiaohui.md</p>
+      <p class="desc">《卡拉彼丘》的小绘精灵「星绘」——住在群里的软萌猫娘精灵，短句活泼、偶带喵尾，会撒娇也会认真关心人。</p>
+      <div class="pills"><span>二次元</span><span>卡拉彼丘</span><span>猫娘</span><span>活泼</span><span>治愈</span></div>
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard1.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard2.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"></template>
-      <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-link" href="#personas/xiaohui" data-preview hidden>查看原文</a>
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19010" data-digest="971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38">下载文件 ↓</a>
-      </div></div>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19010" data-digest="971d17cf03e1e1d4a54a44efaf6553568133b03ed51daec9c053aee070923a38">下载文件</a>
+        <a href="#personas/xiaohui" data-preview hidden>查看原文</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    <article class="ps-card" data-id="alice" data-persona="alice 爱丽丝 《蔚蓝档案》千年科技学院游戏开发部的天童爱丽丝。自称勇者、常蹦出“邦邦邦邦”游戏台词的纯真少女，最喜欢和 Sensei 一起去冒险。 二次元 蔚蓝档案 勇者 可爱 游戏 ">
-      <div class="ps-ident"><h3><a class="ps-title" href="#personas/alice">爱丽丝</a></h3></div>
-      <p class="ps-desc">《蔚蓝档案》千年科技学院游戏开发部的天童爱丽丝。自称勇者、常蹦出“邦邦邦邦”游戏台词的纯真少女，最喜欢和 Sensei 一起去冒险。</p>
-      <div class="ps-tags"><span class="ps-tag">二次元</span><span class="ps-tag">蔚蓝档案</span><span class="ps-tag">勇者</span><span class="ps-tag">可爱</span><span class="ps-tag">游戏</span></div>
+    <article class="card" data-owner="shangxueink" data-id="alice" data-persona="alice 爱丽丝 《蔚蓝档案》千年科技学院游戏开发部的天童爱丽丝。自称勇者、常蹦出“邦邦邦邦”游戏台词的纯真少女，最喜欢和 Sensei 一起去冒险。 二次元 蔚蓝档案 勇者 可爱 游戏 ">
+      <h3><a href="#personas/alice">爱丽丝</a></h3>
+      <p class="meta">alice.md</p>
+      <p class="desc">《蔚蓝档案》千年科技学院游戏开发部的天童爱丽丝。自称勇者、常蹦出“邦邦邦邦”游戏台词的纯真少女，最喜欢和 Sensei 一起去冒险。</p>
+      <div class="pills"><span>二次元</span><span>蔚蓝档案</span><span>勇者</span><span>可爱</span><span>游戏</span></div>
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_1.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_2.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_3.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"></template>
-      <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-link" href="#personas/alice" data-preview hidden>查看原文</a>
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16276" data-digest="a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2">下载文件 ↓</a>
-      </div></div>
+      <footer>
+        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16276" data-digest="a1a78bafe2dee80084e81c6718e2f5db3c755acee2aa6abd43a8ecb1c27203f2">下载文件</a>
+        <a href="#personas/alice" data-preview hidden>查看原文</a>
+        <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        <button type="button" class="owner" data-owner="shangxueink"
+              aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
+              <span aria-hidden="true">S</span>
+              <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </button>      </footer>
     </article>
-    </div>
     
     </div>
     <section id="persona-detail" class="ps-detail" hidden aria-labelledby="persona-title">
@@ -1029,36 +760,8 @@ body.embed .report { margin-top: 28px; }
     </section>
   </section>
 
-  <section id="scripts" class="persona-square" hidden>
-    <div class="ps-heading"><h2>脚本市场</h2><span class="report-counts">共 3 个单文件脚本</span></div>
-    <div class="ps-grid">
-    <article class="ps-card" data-script-id="bv-parse">
-      <div class="ps-ident"><h3>BV 号解析</h3><code>bv-parse.js</code></div>
-      <p class="ps-desc">自动解析 BV 号、哔哩哔哩视频链接或 b23.tv 短链，可保留分享标题并在链接后发送视频。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.2.0</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">10.2 KB</span><span class="ps-tag">哔哩哔哩</span><span class="ps-tag">链接解析</span><span class="ps-tag">实用工具</span></div>
-      <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;scripts&#x2F;bv-parse.js" download="bv-parse.js">下载脚本 ↓</a>
-      </div></div>
-    </article>
-    <article class="ps-card" data-script-id="ping">
-      <div class="ps-ident"><h3>Ping 检测</h3><code>ping.js</code></div>
-      <p class="ps-desc">发送 ping 指令快速检测机器人是否在线并能正常回复当前会话。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">690 B</span><span class="ps-tag">检测</span><span class="ps-tag">基础工具</span></div>
-      <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;ping.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;scripts&#x2F;ping.js" download="ping.js">下载脚本 ↓</a>
-      </div></div>
-    </article>
-    <article class="ps-card" data-script-id="remind">
-      <div class="ps-ident"><h3>定时提醒</h3><code>remind.js</code></div>
-      <p class="ps-desc">在当前私聊或群聊中用指令设置几分钟后的定时文字提醒，随插件卸载自动清理。</p>
-      <div class="ps-tags"><span class="ps-tag">v1.0.1</span><span class="ps-tag">@shangxueink</span><span class="ps-tag">1.3 KB</span><span class="ps-tag">提醒</span><span class="ps-tag">效率工具</span></div>
-      <div class="ps-foot"><a class="ps-link" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;scripts&#x2F;remind.js" target="_blank" rel="noopener noreferrer">仓库地址 ↗</a><div class="ps-actions">
-        <a class="ps-button" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;73b63ab29b03d2b9fa7f119ef19ab6c9816d23f2&#x2F;data&#x2F;scripts&#x2F;remind.js" download="remind.js">下载脚本 ↓</a>
-      </div></div>
-    </article>
-    </div>
-    
-  </section>
+  </main>
+  <nav class="pager" id="pager-bottom" aria-label="翻页" hidden></nav>
 
   <section class="report">
     <div class="report-head">
@@ -1129,15 +832,41 @@ body.embed .report { margin-top: 28px; }
     }
   }
 
-  var grid = document.getElementById('grid')
-  if (!grid) return
+  const catalog = document.getElementById('catalog')
+  const PAGE_SIZE = Number(catalog.dataset.pageSize)
+  const toolbar = document.querySelector('.toolbar')
+  const results = document.getElementById('results')
+  const search = document.getElementById('search')
+  const searchBox = document.getElementById('search-box')
+  const chipBar = document.getElementById('chips')
+  const clear = document.getElementById('clear')
+  const categories = document.getElementById('categories')
+  const sort = document.getElementById('sort')
+  const pagers = [document.getElementById('pager-top'), document.getElementById('pager-bottom')]
+  const counter = document.getElementById('page-count')
+  const nomatch = document.getElementById('no-match')
+  let current
+  let visible = []
+  let category = ''
+  let page = 1
+  let terms = []
 
+  function market(panel, name) {
+    const items = Array.from(panel.querySelectorAll('article'), (el) => ({
+      el,
+      text: [el.dataset.search || el.dataset.persona, el.dataset.owner].join(' ').toLowerCase(),
+      owner: el.dataset.owner.toLowerCase(),
+      updated: Date.parse(el.dataset.updated) || 0,
+    }))
+    return { panel, name, items, draft: '', terms: [], page: 1 }
+  }
   var plugins = document.getElementById('plugins')
   var personas = document.getElementById('personas')
   var scripts = document.getElementById('scripts')
   var links = document.querySelectorAll('#market-nav a')
   var cards = personas.querySelectorAll('[data-persona]')
   var detail = document.getElementById('persona-detail')
+  const markets = [market(plugins, '插件'), market(scripts, '脚本'), market(personas, '人格')]
   var activePreview
   async function readCard(link, signal) {
     var response = await fetch(link.href, {
@@ -1154,6 +883,7 @@ body.embed .report { margin-top: 28px; }
     return bytes
   }
   function selectMarket() {
+    clearTimeout(typing)
     if (activePreview) activePreview.abort()
     var detailId = location.hash.split('/')[1]
     var showPersonas = location.hash === '#personas' || location.hash.startsWith('#personas/')
@@ -1189,20 +919,38 @@ body.embed .report { margin-top: 28px; }
           if (!controller.signal.aborted) output.textContent = '原文读取失败：' + error.message
         })
     }
-    document.body.classList.toggle('persona-view', showPersonas || showScripts)
-    plugins.hidden = showPersonas || showScripts
-    personas.hidden = !showPersonas
-    if (scripts) scripts.hidden = !showScripts
-    if (card) detail.scrollIntoView({ block: 'start' })
-    links.forEach(function (link) {
-      var activeHash = showPersonas ? '#personas' : showScripts ? '#scripts' : '#plugins'
-      if (link.hash === activeHash) link.setAttribute('aria-current', 'page')
+    if (current) Object.assign(current, { terms, draft: search.value, page })
+    current = markets.find(
+      (m) => m.panel === (showPersonas ? personas : showScripts ? scripts : plugins),
+    )
+    markets.forEach((m) => {
+      m.panel.hidden = m !== current
+    })
+    links.forEach((link) => {
+      if (link.hash === '#' + current.panel.id) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     })
+    toolbar.hidden = results.hidden = !!card
+    categories.hidden = sort.hidden = current.panel !== plugins
+    document.querySelector('.report').hidden = current.panel !== plugins
+    document.querySelector('.foot').hidden = current.panel !== plugins
+    document.getElementById('submit-persona').hidden = !showPersonas
+    search.value = current.draft
+    search.setAttribute('aria-label', '搜索' + current.name)
+    terms = current.terms
+    renderChips()
+    run(current.page)
+    window.scrollTo(0, 0)
   }
-  selectMarket()
   window.addEventListener('hashchange', selectMarket)
-  var personaSearch = document.getElementById('persona-search')
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        event.preventDefault()
+        scrollToGrid()
+      }
+    })
+  })
   cards.forEach(function (card) {
     card.querySelector('[data-preview]').hidden = false
   })
@@ -1222,69 +970,28 @@ body.embed .report { margin-top: 28px; }
       window.alert('下载失败：' + error.message)
     }
   })
-  personaSearch.hidden = !cards.length
-  function filterPersonas() {
-    var term = personaSearch.value.trim().toLowerCase()
-    var matches = 0
-    cards.forEach(function (card) {
-      card.hidden = !card.dataset.persona.toLowerCase().includes(term)
-      if (!card.hidden) matches++
+  catalog.querySelectorAll('.owner img').forEach((image) => {
+    image.addEventListener('error', () => {
+      image.hidden = true
     })
-    document.getElementById('persona-no-match').hidden = matches > 0
-  }
-  personaSearch.addEventListener('input', filterPersonas)
-
-  var PAGE_SIZE = Number(grid.dataset.pageSize)
-  var items = Array.prototype.map.call(grid.children, function (card) {
-    return {
-      el: card,
-      text: card.getAttribute('data-search') || '',
-      owner: card.getAttribute('data-owner') || '',
-    }
+    if (image.complete && !image.naturalWidth) image.hidden = true
   })
-  var visible = items
-  var pagers = [document.getElementById('pager-top'), document.getElementById('pager-bottom')]
-  var counter = document.getElementById('page-count')
-  var nomatch = document.getElementById('no-match')
-  var search = document.getElementById('search')
-  var searchBox = document.getElementById('search-box')
-  var chipBar = document.getElementById('chips')
-  var terms = []
-  var searching = false
-  var page = 1
-
-  if (window.self !== window.top || /(^|[?&])embed(=|&|$)/.test(location.search)) {
-    document.body.classList.add('embed')
-  }
 
   function pageCount() {
     return Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
   }
 
   function makeTerm(raw) {
-    var lower = raw.toLowerCase()
-    if (raw.charAt(0) === '@') return { raw: raw, owner: lower.slice(1), text: '' }
-    return { raw: raw, owner: null, text: lower }
+    const lower = raw.toLowerCase()
+    if (lower.startsWith('@')) return { raw, prefix: lower.slice(1) }
+    const author = /(?:^|\s)author:@?([a-z0-9-]+)(?=\s|$)/.exec(lower)
+    return { raw, owner: author?.[1], text: author ? lower.replace(author[0], ' ').trim() : lower }
   }
 
-  function liveTerms() {
-    var list = terms.slice()
-    var draft = search ? search.value.trim() : ''
-    if (draft) list.push(makeTerm(draft))
-    return list
-  }
-
-  function matches(item, list) {
-    for (var i = 0; i < list.length; i++) {
-      var term = list[i]
-      if (term.owner !== null) {
-        if (!term.owner) continue
-        if (item.owner.indexOf(term.owner) !== 0) return false
-      } else if (item.text.indexOf(term.text) < 0) {
-        return false
-      }
-    }
-    return true
+  function matches(item, term) {
+    if (term.prefix !== undefined) return item.owner.startsWith(term.prefix)
+    if (term.owner && term.owner !== item.owner) return false
+    return term.text.split(/\s+/).every((word) => item.text.includes(word))
   }
 
   function hasTerm(raw) {
@@ -1318,13 +1025,23 @@ body.embed .report { margin-top: 28px; }
     })
   }
 
-  function run() {
-    var list = liveTerms()
-    searching = list.length > 0
-    visible = items.filter(function (item) {
-      return matches(item, list)
+  function run(target = 1) {
+    const list = terms.slice()
+    if (search.value.trim()) list.push(makeTerm(search.value.trim()))
+    clear.hidden = !list.length
+    search.placeholder = terms.length
+      ? '继续搜索' + current.name
+      : '搜索' + current.name + '或输入 author:用户名'
+    visible = current.items.filter((item) => {
+      if (
+        current.panel === plugins &&
+        category &&
+        !item.el.dataset.categories.split(' ').includes(category)
+      )
+        return false
+      return list.every((term) => matches(item, term))
     })
-    page = 1
+    page = Math.min(target, pageCount())
     apply()
   }
 
@@ -1385,51 +1102,72 @@ body.embed .report { margin-top: 28px; }
   }
 
   function apply() {
-    var i
-    for (i = 0; i < items.length; i++) items[i].el.setAttribute('hidden', '')
-    var from = (page - 1) * PAGE_SIZE
-    var to = Math.min(from + PAGE_SIZE, visible.length)
-    for (i = from; i < to; i++) visible[i].el.removeAttribute('hidden')
-
-    pagers.forEach(paint)
-    if (counter) {
-      var head = searching ? '找到 ' + visible.length + ' 个 · ' : ''
-      counter.innerHTML = head + '第 <b>' + page + '</b> / ' + pageCount() + ' 页'
-    }
-    if (nomatch) {
-      if (searching && !visible.length) {
-        var shown = liveTerms()
-          .map(function (term) {
-            return term.raw
-          })
-          .join(' ')
-        nomatch.textContent = '没有匹配「' + shown + '」的插件。'
-        nomatch.removeAttribute('hidden')
-      } else {
-        nomatch.setAttribute('hidden', '')
-      }
-    }
+    const from = (page - 1) * PAGE_SIZE
+    const shown = new Set(visible.slice(from, from + PAGE_SIZE))
+    current.items.forEach((item) => {
+      item.el.hidden = !shown.has(item)
+    })
+    pagers.forEach((pager) => {
+      pager.hidden = pageCount() <= 1 || !detail.hidden
+      if (!pager.hidden) paint(pager)
+    })
+    counter.textContent =
+      '共 ' +
+      visible.length +
+      ' 个' +
+      current.name +
+      (pageCount() > 1 ? ' · 第 ' + page + ' / ' + pageCount() + ' 页' : '')
+    nomatch.hidden = !detail.hidden || !current.items.length || !!visible.length
+    nomatch.textContent = '没有符合条件的' + current.name + '，请尝试其他关键词或清除筛选。'
+    if (sync) requestAnimationFrame(sync)
   }
 
   function scrollToGrid() {
-    var bar = document.querySelector('.toolbar')
-    var offset = (bar ? bar.offsetHeight : 0) + 10
-    var top = grid.getBoundingClientRect().top + window.pageYOffset - offset
-    window.scrollTo({ top: top, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-
   function go(target) {
     page = Math.min(Math.max(1, target), pageCount())
     apply()
     scrollToGrid()
   }
+  clear.addEventListener('click', () => {
+    terms = []
+    search.value = ''
+    renderChips()
+    run()
+    search.focus()
+  })
+  categories.addEventListener('click', (event) => {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    category = selected.dataset.category
+    for (const button of categories.children)
+      button.setAttribute('aria-pressed', button === selected)
+    run()
+  })
+  const original = markets[0].items
+  sort.addEventListener('click', (event) => {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    for (const button of sort.children) button.setAttribute('aria-pressed', button === selected)
+    const recent = selected !== sort.firstElementChild
+    current.items = recent ? [...original].sort((a, b) => b.updated - a.updated) : original
+    for (const item of current.items) {
+      const time = item.el.querySelector('time')
+      if (!time || !item.updated) continue
+      time.hidden = !recent
+      time.textContent = '最近更新 ' + new Date(item.updated).toLocaleDateString('zh-CN')
+    }
+    plugins.append(...current.items.map((item) => item.el))
+    run()
+  })
 
   if (search) {
     var typing
 
     var preview = function () {
       clearTimeout(typing)
-      typing = setTimeout(run, 80)
+      typing = setTimeout(() => run(), 80)
     }
 
     var commit = function () {
@@ -1443,6 +1181,7 @@ body.embed .report { margin-top: 28px; }
 
     search.addEventListener('input', preview)
     search.addEventListener('keydown', function (event) {
+      if (event.isComposing) return
       if (event.key === 'Enter') {
         event.preventDefault()
         commit()
@@ -1465,65 +1204,35 @@ body.embed .report { margin-top: 28px; }
       }
     })
 
-    search.addEventListener('blur', function (event) {
-      if (searchBox && event.relatedTarget && searchBox.contains(event.relatedTarget)) return
-      commit()
-    })
     if (searchBox) {
       searchBox.addEventListener('click', function (event) {
         if (event.target === searchBox || event.target === chipBar) search.focus()
       })
     }
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+      if (detail.hidden && event.key === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
         search.focus()
         search.select()
       }
     })
   }
-
-  grid.addEventListener('click', function (event) {
-    var trigger = event.target.closest ? event.target.closest('.owner') : null
+  catalog.addEventListener('click', (event) => {
+    const trigger = event.target.closest('.owner')
     if (!trigger) return
-    event.preventDefault()
-    var owner = trigger.getAttribute('data-owner')
-    if (!owner) return
-    var raw = '@' + owner
-    if (!hasTerm(raw)) {
-      terms.push(makeTerm(raw))
-      renderChips()
+    terms = [makeTerm('author:' + trigger.dataset.owner)]
+    search.value = ''
+    if (current.panel === plugins) {
+      category = ''
+      for (const button of categories.children)
+        button.setAttribute('aria-pressed', !button.dataset.category)
     }
+    renderChips()
     run()
     scrollToGrid()
   })
 
-  var menus = Array.prototype.slice.call(document.querySelectorAll('details.menu'))
-  menus.forEach(function (menu) {
-    menu.addEventListener('toggle', function () {
-      if (!menu.open) return
-      menus.forEach(function (other) {
-        if (other !== menu) other.open = false
-      })
-    })
-  })
-  document.addEventListener('click', function (event) {
-    menus.forEach(function (menu) {
-      if (menu.open && !menu.contains(event.target)) menu.open = false
-    })
-  })
-  document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return
-    menus.forEach(function (menu) {
-      menu.open = false
-    })
-  })
-
-  pagers.forEach(function (pager) {
-    if (pager) pager.removeAttribute('hidden')
-  })
-  apply()
-
+  selectMarket()
   var ball = document.getElementById('ball')
   var bar = document.getElementById('ball-bar')
   var pct = document.getElementById('ball-pct')
