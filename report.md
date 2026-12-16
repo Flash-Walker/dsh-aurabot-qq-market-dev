@@ -1,6 +1,6 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-15T09:37:52.226Z
+- 生成时间：2026-12-16T05:38:52.580Z
 - 收录成功：21
 - 收录人格：2
 - 收录脚本：3
@@ -28,7 +28,7 @@
 | shangxueink/qzone | 2.0.1 | social | 未审核 |
 | shangxueink/reverse-gif | 2.0.7 | tool | 未审核 |
 | shangxueink/roco-merchant | 1.0.6 | social | 未审核 |
-| shangxueink/steam-friend-status | 1.0.9 | social | 未审核 |
+| shangxueink/steam-friend-status | 1.0.10 | social | 未审核 |
 | shangxueink/tell-owner | 2.0.1 | social | 未审核 |
 | shangxueink/web-search | 2.0.6 | tool | 未审核 |
 | shangxueink/webqq | 2.0.1 | platform | 未审核 |
@@ -37,6 +37,6 @@
 
 | id | 名称 | 版本 | 作者 |
 | --- | --- | --- | --- |
-| bv-parse | BV 号解析 | 1.2.0 | shangxueink |
+| bv-parse | BV 号解析 | 1.2.1 | shangxueink |
 | ping | Ping 检测 | 1.0.1 | shangxueink |
 | remind | 定时提醒 | 1.0.1 | shangxueink |

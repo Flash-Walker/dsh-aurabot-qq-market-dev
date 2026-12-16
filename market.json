@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-15T09:37:52.226Z",
+  "generatedAt": "2026-12-16T05:38:52.580Z",
   "entries": [
     {
       "id": "shangxueink/autolike",
@@ -584,8 +584,8 @@
       "owner": "shangxueink",
       "name": "steam-friend-status",
       "packageName": "@aurabot-plugin/steam-friend-status",
-      "version": "1.0.9",
-      "updatedAt": "2026-12-14T17:15:43.212Z",
+      "version": "1.0.10",
+      "updatedAt": "2026-12-16T05:38:52.580Z",
       "displayName": "Steam 好友状态订阅",
       "description": "批量查询 Steam 玩家的游戏状态，在群聊或本人私聊订阅开始、切换和结束游戏的播报。",
       "panel": "./dist/panel.js",
@@ -608,10 +608,10 @@
       "license": "MIT",
       "author": "shangxueink",
       "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-steam-friend-status-v1.0.9/aurabot-plugin-steam-friend-status-v1.0.9.zip",
-        "sha256": "1ab6dfd690dbc44bd7eda964ecb1854400f73d410859c10f47f0f6a938d22a8f",
-        "size": 30140,
-        "mirror": "artifacts/1ab6dfd690dbc44bd7eda964ecb1854400f73d410859c10f47f0f6a938d22a8f.zip"
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-steam-friend-status-v1.0.10/aurabot-plugin-steam-friend-status-v1.0.10.zip",
+        "sha256": "9129f3925d24895b723f729b110c1243795ae13218bc08dcc0e2c2724201a7ba",
+        "size": 32561,
+        "mirror": "artifacts/9129f3925d24895b723f729b110c1243795ae13218bc08dcc0e2c2724201a7ba.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/steam-friend-status/package.json",
       "verified": false
@@ -737,7 +737,7 @@
       "size": 19395,
       "sha256": "38c9267eb077ba39689856cd92389d57f6405b59f1a65f8a3987e5cc2a633466",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/xiaohui/xiaohui.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/3da108628ecfaf479cd0e96e787a8530e0478f22/data/personas/xiaohui/xiaohui.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/156ceadc5084fc73fc154c58c099768b95f2c63a/data/personas/xiaohui/xiaohui.md"
     },
     {
       "id": "alice",
@@ -758,7 +758,7 @@
       "size": 16655,
       "sha256": "4beb138a560fe723bd971299455bf89d245d54dce01e4c5157203f6c088a1333",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/alice/alice.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/3da108628ecfaf479cd0e96e787a8530e0478f22/data/personas/alice/alice.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/156ceadc5084fc73fc154c58c099768b95f2c63a/data/personas/alice/alice.md"
     }
   ],
   "scripts": [
@@ -766,7 +766,7 @@
       "id": "bv-parse",
       "name": "BV 号解析",
       "description": "自动解析 BV 号、哔哩哔哩视频链接或 b23.tv 短链，可保留分享标题并在链接后发送视频。",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "shangxueink",
       "tags": [
         "哔哩哔哩",
@@ -774,10 +774,10 @@
         "实用工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/bv-parse.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/3da108628ecfaf479cd0e96e787a8530e0478f22/data/scripts/bv-parse.js",
-      "mirror": "artifacts/eec86d15d9768cc7e7df8e8233c27a2f5897631e856bad870b7228c222add1ea.js",
-      "size": 10469,
-      "sha256": "eec86d15d9768cc7e7df8e8233c27a2f5897631e856bad870b7228c222add1ea"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/156ceadc5084fc73fc154c58c099768b95f2c63a/data/scripts/bv-parse.js",
+      "mirror": "artifacts/b4b7c469cf5a83087c65d167fe040edd30463f0c5fcd5be789a52fd82a6a0286.js",
+      "size": 10397,
+      "sha256": "b4b7c469cf5a83087c65d167fe040edd30463f0c5fcd5be789a52fd82a6a0286"
     },
     {
       "id": "ping",
@@ -790,7 +790,7 @@
         "基础工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/ping.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/3da108628ecfaf479cd0e96e787a8530e0478f22/data/scripts/ping.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/156ceadc5084fc73fc154c58c099768b95f2c63a/data/scripts/ping.js",
       "mirror": "artifacts/9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313.js",
       "size": 690,
       "sha256": "9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313"
@@ -806,7 +806,7 @@
         "效率工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/remind.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/3da108628ecfaf479cd0e96e787a8530e0478f22/data/scripts/remind.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/156ceadc5084fc73fc154c58c099768b95f2c63a/data/scripts/remind.js",
       "mirror": "artifacts/6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775.js",
       "size": 1361,
       "sha256": "6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775"
