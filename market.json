@@ -1,7 +1,41 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-17T12:36:40.205Z",
+  "generatedAt": "2026-12-17T13:02:36.666Z",
   "entries": [
+    {
+      "id": "accomplish07zrh-eng/mail",
+      "owner": "accomplish07zrh-eng",
+      "name": "mail",
+      "packageName": "@accomplish07zrh-eng/mail",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17T13:02:36.666Z",
+      "displayName": "邮箱连接器",
+      "description": "每只 Bot 独立绑定 Gmail、微软 Outlook、QQ 邮箱或其他 IMAP/SMTP 邮箱。主人私聊查未读、搜索和读信、起草邮件与回复，面板确认后发送。",
+      "panel": "./dist/panel.js",
+      "category": "tool",
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "provides": [],
+      "requires": [],
+      "minPluginVersion": "2.0.0-beta.48",
+      "api": 3,
+      "license": "MIT",
+      "author": "accomplish07zrh-eng",
+      "artifact": {
+        "url": "https://github.com/accomplish07zrh-eng/dsh-aurabot-mail/releases/download/mail-v1.0.0/mail-v1.0.0.zip",
+        "sha256": "2075db41e16b8a69d21bc54c3967cbf890297d181a35e019e96a0267e934b96e",
+        "size": 745588,
+        "mirror": "artifacts/2075db41e16b8a69d21bc54c3967cbf890297d181a35e019e96a0267e934b96e.zip"
+      },
+      "source": "https://github.com/accomplish07zrh-eng/dsh-aurabot-mail/blob/main/modules/mail/package.json",
+      "verified": false
+    },
     {
       "id": "aureth-labs/town-fish",
       "owner": "aureth-labs",
