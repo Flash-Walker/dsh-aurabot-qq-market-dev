@@ -1,7 +1,7 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-17T04:55:16.786Z
-- 收录成功：21
+- 生成时间：2026-12-17T11:52:49.902Z
+- 收录成功：22
 - 收录人格：2
 - 收录脚本：3
 - 跳过（清单或发行包无效）：0
@@ -11,6 +11,7 @@
 
 | id | 版本 | 分类 | 审核 |
 | --- | --- | --- | --- |
+| aureth-labs/town-fish | 1.0.0 | social | 未审核 |
 | shangxueink/autolike | 1.2.0 | social | 未审核 |
 | shangxueink/balance | 1.0.4 | tool | 未审核 |
 | shangxueink/bilibili-browse | 1.4.0 | social | 未审核 |
@@ -28,7 +29,7 @@
 | shangxueink/qzone | 2.0.1 | social | 未审核 |
 | shangxueink/reverse-gif | 2.0.7 | tool | 未审核 |
 | shangxueink/roco-merchant | 1.0.6 | social | 未审核 |
-| shangxueink/steam-friend-status | 1.0.10 | social | 未审核 |
+| shangxueink/steam-friend-status | 1.0.11 | social | 未审核 |
 | shangxueink/tell-owner | 2.0.1 | social | 未审核 |
 | shangxueink/web-search | 2.0.6 | tool | 未审核 |
 | shangxueink/webqq | 2.0.1 | platform | 未审核 |
