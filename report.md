@@ -1,6 +1,6 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-17T13:02:36.666Z
+- 生成时间：2026-12-17T13:11:56.844Z
 - 收录成功：23
 - 收录人格：2
 - 收录脚本：3
@@ -11,7 +11,7 @@
 
 | id | 版本 | 分类 | 审核 |
 | --- | --- | --- | --- |
-| accomplish07zrh-eng/mail | 1.0.0 | tool | 未审核 |
+| accomplish07zrh-eng/mail | 1.1.0 | tool | 未审核 |
 | aureth-labs/town-fish | 1.1.0 | social | 未审核 |
 | shangxueink/autolike | 1.2.0 | social | 未审核 |
 | shangxueink/balance | 1.0.4 | tool | 未审核 |
