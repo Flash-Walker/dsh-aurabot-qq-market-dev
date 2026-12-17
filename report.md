@@ -1,6 +1,6 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-17T12:32:17.952Z
+- 生成时间：2026-12-17T12:36:40.205Z
 - 收录成功：22
 - 收录人格：2
 - 收录脚本：3
@@ -11,7 +11,7 @@
 
 | id | 版本 | 分类 | 审核 |
 | --- | --- | --- | --- |
-| aureth-labs/town-fish | 1.0.0 | social | 未审核 |
+| aureth-labs/town-fish | 1.1.0 | social | 未审核 |
 | shangxueink/autolike | 1.2.0 | social | 未审核 |
 | shangxueink/balance | 1.0.4 | tool | 未审核 |
 | shangxueink/bilibili-browse | 1.4.0 | social | 未审核 |
