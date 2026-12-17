@@ -43,6 +43,7 @@ export interface AurabotManifest {
 
   api: number
 
+  provides?: string[]
   requires?: string[]
   kind?: ModuleKind
   protocol?: string
@@ -82,6 +83,7 @@ export interface MarketEntry {
   capabilities: Capability[]
   kind: ModuleKind
   platforms: string[]
+  provides?: string[]
   requires: string[]
   minPluginVersion: string
   api: number

@@ -109,6 +109,10 @@ export function validateManifest(raw: unknown): ValidationResult {
   const api = aurabot.api
   if (api !== 3) errors.push('aurabot.api 须为 3')
 
+  if (aurabot.provides !== undefined && (!Array.isArray(aurabot.provides) ||
+    !aurabot.provides.every(id => typeof id === 'string' && BUILTIN_ID_RE.test(id)))) {
+    errors.push('aurabot.provides 需要是服务名称数组')
+  }
   const requires = aurabot.requires
   if (requires !== undefined) {
     if (!Array.isArray(requires)) errors.push('aurabot.requires 要是数组')

@@ -50,6 +50,7 @@
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
         },
         "api": { "const": 3 },
+        "provides": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,39}$" } },
         "requires": {
           "type": "array",
           "uniqueItems": true,

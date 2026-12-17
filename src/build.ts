@@ -159,6 +159,7 @@ function toEntry(candidate: Candidate, id: string, verified: boolean, updatedAt:
     capabilities: manifest.aurabot.capabilities,
     kind: manifest.aurabot.kind ?? 'plugin',
     platforms: manifest.aurabot.platforms ?? ['*'],
+    provides: manifest.aurabot.provides ?? [],
     requires: manifest.aurabot.requires ?? [],
     minPluginVersion: manifest.aurabot.minPluginVersion,
     api: manifest.aurabot.api,
