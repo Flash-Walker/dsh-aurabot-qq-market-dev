@@ -4,7 +4,7 @@ const NAME_RE = /^[a-z0-9][a-z0-9-]{0,39}$/
 
 const QUALIFIED_RE = /^([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9][a-z0-9-]{0,38})$/
 
-const BUILTIN_ID_RE = /^[a-z][a-z0-9-]{1,39}$/
+const SERVICE_ID_RE = /^[a-z][a-z0-9_.-]{0,79}$/i
 const OWNER_RE = /^[a-z0-9][a-z0-9-]{0,38}$/
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/
 const SHA256_RE = /^[0-9a-f]{64}$/
@@ -110,7 +110,7 @@ export function validateManifest(raw: unknown): ValidationResult {
   if (api !== 3) errors.push('aurabot.api 须为 3')
 
   if (aurabot.provides !== undefined && (!Array.isArray(aurabot.provides) ||
-    !aurabot.provides.every(id => typeof id === 'string' && BUILTIN_ID_RE.test(id)))) {
+    !aurabot.provides.every(id => typeof id === 'string' && SERVICE_ID_RE.test(id)))) {
     errors.push('aurabot.provides 需要是服务名称数组')
   }
   const requires = aurabot.requires
@@ -120,10 +120,10 @@ export function validateManifest(raw: unknown): ValidationResult {
       for (const id of requires) {
         if (
           typeof id !== 'string' ||
-          !(QUALIFIED_RE.test(id.replace(/^@/, '')) || BUILTIN_ID_RE.test(id))
+          !(QUALIFIED_RE.test(id.replace(/^@/, '')) || SERVICE_ID_RE.test(id))
         ) {
           errors.push(
-            `aurabot.requires 里的「${String(id)}」既不是 owner/name，也不是合法的内置模块 id`,
+            `aurabot.requires 里的「${String(id)}」既不是 owner/name，也不是合法的内置模块 id 或服务名`,
           )
         }
       }

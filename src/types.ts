@@ -2,6 +2,7 @@ export const CATEGORIES = [
   'adapter',
   'platform',
   'social',
+  'prompt',
   'creative',
   'desktop',
   'manage',

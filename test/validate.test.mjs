@@ -193,3 +193,9 @@ test('插件更新时间沿用同一版本的记录，缺失或版本变化时�
     assert.equal(next.index.entries[0].updatedAt, index.entries[0].updatedAt)
   }
 })
+
+test('系统提示词单独分类', () => {
+  const pkg = read('good.json')
+  pkg.aurabot.category = 'prompt'
+  assert.deepEqual(validateManifest(pkg).errors, [])
+})
