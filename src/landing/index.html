@@ -33,7 +33,7 @@
       </svg>
       <span class="chips" id="chips"></span>
       <input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false"
-        placeholder="搜索插件或输入 author:用户名" aria-label="搜索插件">
+        placeholder="搜索插件、author:用户名、service:服务名" aria-label="搜索插件">
       <button type="button" id="clear" aria-label="清空搜索" hidden>×</button>
     </div>
       <div class="sort" id="sort">
@@ -54,12 +54,13 @@
   <main id="catalog" data-page-size="{{pageSize}}">
   <section id="plugins" class="grid" aria-label="插件市场">
     {{#cards}}
-    <article class="card" data-search="{{search}}" data-categories="{{#categoryKeys}}{{.}} {{/categoryKeys}}" data-updated="{{updatedAt}}" data-owner="{{login}}">
+    <article class="card" data-services="{{#provides}}{{.}} {{/provides}}" data-search="{{search}}" data-categories="{{#categoryKeys}}{{.}} {{/categoryKeys}}" data-updated="{{updatedAt}}" data-owner="{{login}}">
       <h2>{{displayName}}</h2>
       <p class="meta">v{{version}} · {{categoryLabel}} · {{id}}</p>
       {{#updatedAt}}<time class="meta" datetime="{{.}}" hidden></time>{{/updatedAt}}
       <p class="desc">{{description}}{{^description}}作者没写简介{{/description}}</p>
       <div class="pills">
+        {{#provides}}<span>service:{{.}}</span>{{/provides}}
         {{#platforms}}<span>{{.}}</span>{{/platforms}}
         {{#verified}}<span>已审核</span>{{/verified}}
       </div>

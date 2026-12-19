@@ -57,6 +57,7 @@
   function market(panel, name) {
     const items = Array.from(panel.querySelectorAll('article'), (el) => ({
       el,
+      services: (el.dataset.services || '').toLowerCase().split(/\s+/).filter(Boolean),
       text: [el.dataset.search || el.dataset.persona, el.dataset.owner].join(' ').toLowerCase(),
       owner: el.dataset.owner.toLowerCase(),
       updated: Date.parse(el.dataset.updated) || 0,
@@ -194,7 +195,9 @@
   function matches(item, term) {
     if (term.prefix !== undefined) return item.owner.startsWith(term.prefix)
     if (term.owner && term.owner !== item.owner) return false
-    return term.text.split(/\s+/).every((word) => item.text.includes(word))
+    return term.text.split(/\s+/).every((word) => word.startsWith('service:') && current.panel === plugins
+      ? item.services.some(id => word === 'service:' || id === word.slice(8))
+      : item.text.includes(word))
   }
 
   function hasTerm(raw) {
@@ -234,7 +237,7 @@
     clear.hidden = !list.length
     search.placeholder = terms.length
       ? '继续搜索' + current.name
-      : '搜索' + current.name + '或输入 author:用户名'
+      : '搜索' + current.name + '或输入 author:用户名' + (current.panel === plugins ? '、service:服务名' : '')
     visible = current.items.filter((item) => {
       if (
         current.panel === plugins &&

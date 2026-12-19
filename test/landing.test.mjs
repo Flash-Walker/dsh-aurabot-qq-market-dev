@@ -10,6 +10,7 @@ test('the standalone landing page renders cards and reports before JavaScript ru
     name: 'demo',
     owner: 'alice',
     kind: 'service',
+    provides: ['tts', 'bilibili'],
     category: 'tool',
     displayName: '<em>演示</em>',
     description: '“你好” & {{count}}',
@@ -25,6 +26,8 @@ test('the standalone landing page renders cards and reports before JavaScript ru
     failures: [{ reason: 'x < y', source: entry.source }],
     renamed: [{ from: 'a', to: 'b' }],
   })
+  assert.match(html, /data-services="tts bilibili "/)
+  assert.match(html, /<span>service:tts<\/span>/)
   assert.match(html, /<h2>&lt;em&gt;演示/)
   assert.match(html, /“你好” &amp; {{count}}/)
   assert.match(html, /2\.0 KB/)
