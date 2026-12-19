@@ -292,7 +292,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
     <header>
       <div>
         <h1>搜索与筛选</h1>
-        <p class="meta">此数据最后更新于 <time datetime="2026-12-19T15:53:46.111Z" data-iso="2026-12-19T15:53:46.111Z" title="2026-12-19T15:53:46.111Z">2026-12-19 23:53:46 (GMT+8)</time></p>
+        <p class="meta">此数据最后更新于 <time datetime="2026-12-19T15:57:01.597Z" data-iso="2026-12-19T15:57:01.597Z" title="2026-12-19T15:57:01.597Z">2026-12-19 23:57:01 (GMT+8)</time></p>
       </div>
       <a href="./market.json">market.json</a>
       <a id="submit-persona" href="https://github.com/aureth-labs/dsh-aurabot-qq-market-dev#投稿人格" target="_blank" rel="noopener noreferrer" hidden>投稿人格 ↗</a>
@@ -305,7 +305,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
       </svg>
       <span class="chips" id="chips"></span>
       <input id="search" type="text" inputmode="search" autocomplete="off" spellcheck="false"
-        placeholder="搜索插件或输入 author:用户名" aria-label="搜索插件">
+        placeholder="搜索插件、author:用户名、service:服务名" aria-label="搜索插件">
       <button type="button" id="clear" aria-label="清空搜索" hidden>×</button>
     </div>
       <div class="sort" id="sort">
@@ -315,7 +315,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
     </div>
     <div id="categories" aria-label="插件分类">
       <button type="button" data-category="" aria-pressed="true">全部分类</button>
-      <button type="button" data-category="tool" aria-pressed="false">工具</button><button type="button" data-category="social" aria-pressed="false">聊天互动</button><button type="button" data-category="service" aria-pressed="false">服务</button><button type="button" data-category="manage" aria-pressed="false">管理</button><button type="button" data-category="desktop" aria-pressed="false">桌面</button><button type="button" data-category="creative" aria-pressed="false">创作</button><button type="button" data-category="platform" aria-pressed="false">逛平台</button>
+      <button type="button" data-category="tool" aria-pressed="false">工具</button><button type="button" data-category="social" aria-pressed="false">聊天互动</button><button type="button" data-category="service" aria-pressed="false">服务</button><button type="button" data-category="manage" aria-pressed="false">管理</button><button type="button" data-category="desktop" aria-pressed="false">桌面</button><button type="button" data-category="prompt" aria-pressed="false">系统提示词</button><button type="button" data-category="creative" aria-pressed="false">创作</button><button type="button" data-category="platform" aria-pressed="false">逛平台</button>
     </div>
   </section>
   <div id="results">
@@ -325,12 +325,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
   <p id="no-match" hidden></p>
   <main id="catalog" data-page-size="24">
   <section id="plugins" class="grid" aria-label="插件市场">
-    <article class="card" data-search="邮箱连接器 accomplish07zrh-eng&#x2F;mail mail accomplish07zrh-eng accomplish07zrh-eng 每只 Bot 独立绑定 Gmail、微软 Outlook、QQ 邮箱或其他 IMAP&#x2F;SMTP 邮箱。主人私聊查未读、搜索和读信、起草邮件与回复，L4 面板确认，L5 允许 Bot 自主发信。 工具 tool plugin  联网、读写本机文件 network filesystem * 全平台 " data-categories="tool " data-updated="2026-12-17T13:11:56.844Z" data-owner="accomplish07zrh-eng">
+    <article class="card" data-services="" data-search="邮箱连接器 accomplish07zrh-eng&#x2F;mail mail accomplish07zrh-eng accomplish07zrh-eng 每只 Bot 独立绑定 Gmail、微软 Outlook、QQ 邮箱或其他 IMAP&#x2F;SMTP 邮箱。主人私聊查未读、搜索和读信、起草邮件与回复，L4 面板确认，L5 允许 Bot 自主发信。 工具 tool plugin  联网、读写本机文件 network filesystem * 全平台 " data-categories="tool " data-updated="2026-12-17T13:11:56.844Z" data-owner="accomplish07zrh-eng">
       <h2>邮箱连接器</h2>
       <p class="meta">v1.1.0 · 工具 · accomplish07zrh-eng&#x2F;mail</p>
       <time class="meta" datetime="2026-12-17T13:11:56.844Z" hidden></time>
       <p class="desc">每只 Bot 独立绑定 Gmail、微软 Outlook、QQ 邮箱或其他 IMAP&#x2F;SMTP 邮箱。主人私聊查未读、搜索和读信、起草邮件与回复，L4 面板确认，L5 允许 Bot 自主发信。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -345,12 +346,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/accomplish07zrh-eng?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="雾都小镇连接器 accomplish07zrh-eng&#x2F;town-fish town-fish accomplish07zrh-eng accomplish07zrh-eng 为每只 Bot 独立绑定雾都小镇角色。主人私聊即可查看见闻、互动、钓鱼或照料庭院，玩法和参数随镇服更新。 聊天互动 social plugin 社交 联网、读写本机文件 network filesystem * 全平台 " data-categories="social " data-updated="2026-12-19T08:26:22.263Z" data-owner="accomplish07zrh-eng">
+    <article class="card" data-services="" data-search="雾都小镇连接器 accomplish07zrh-eng&#x2F;town-fish town-fish accomplish07zrh-eng accomplish07zrh-eng 为每只 Bot 独立绑定雾都小镇角色。主人私聊即可查看见闻、互动、钓鱼或照料庭院，玩法和参数随镇服更新。 聊天互动 social plugin 社交 联网、读写本机文件 network filesystem * 全平台 " data-categories="social " data-updated="2026-12-19T08:26:22.263Z" data-owner="accomplish07zrh-eng">
       <h2>雾都小镇连接器</h2>
       <p class="meta">v1.1.1 · 聊天互动 · accomplish07zrh-eng&#x2F;town-fish</p>
       <time class="meta" datetime="2026-12-19T08:26:22.263Z" hidden></time>
       <p class="desc">为每只 Bot 独立绑定雾都小镇角色。主人私聊即可查看见闻、互动、钓鱼或照料庭院，玩法和参数随镇服更新。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -365,12 +367,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/accomplish07zrh-eng?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="安全凭证库 accomplish07zrh-eng&#x2F;vault vault accomplish07zrh-eng accomplish07zrh-eng 在管理面板中加密保存账号、密码和备注，支持个人库、按 Bot 分库、自动锁定与加密备份。无需将密码发给机器人。 工具 tool plugin  读写本机文件 filesystem * 全平台 " data-categories="tool " data-updated="2026-12-19T09:08:43.068Z" data-owner="accomplish07zrh-eng">
+    <article class="card" data-services="" data-search="安全凭证库 accomplish07zrh-eng&#x2F;vault vault accomplish07zrh-eng accomplish07zrh-eng 在管理面板中加密保存账号、密码和备注，支持个人库、按 Bot 分库、自动锁定与加密备份。无需将密码发给机器人。 工具 tool plugin  读写本机文件 filesystem * 全平台 " data-categories="tool " data-updated="2026-12-19T09:08:43.068Z" data-owner="accomplish07zrh-eng">
       <h2>安全凭证库</h2>
       <p class="meta">v1.0.0 · 工具 · accomplish07zrh-eng&#x2F;vault</p>
       <time class="meta" datetime="2026-12-19T09:08:43.068Z" hidden></time>
       <p class="desc">在管理面板中加密保存账号、密码和备注，支持个人库、按 Bot 分库、自动锁定与加密备份。无需将密码发给机器人。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -385,18 +388,19 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/accomplish07zrh-eng?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="QQ 回赞 shangxueink&#x2F;autolike autolike shangxueink shangxueink 收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+    <article class="card" data-services="profile-likes " data-search="QQ 回赞 shangxueink&#x2F;autolike autolike shangxueink shangxueink 收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-19T15:57:01.597Z" data-owner="shangxueink">
       <h2>QQ 回赞</h2>
-      <p class="meta">v1.2.0 · 聊天互动 · shangxueink&#x2F;autolike</p>
-      <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
+      <p class="meta">v1.2.1 · 聊天互动 · shangxueink&#x2F;autolike</p>
+      <time class="meta" datetime="2026-12-19T15:57:01.597Z" hidden></time>
       <p class="desc">收到 QQ 资料点赞时自动回赞，也可在聊天中请求模型点赞。</p>
       <div class="pills">
+        <span>service:profile-likes</span>
         <span>qq</span><span>onebot</span>
         
       </div>
       <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.2.0&#x2F;aurabot-plugin-autolike-v1.2.0.zip" download>下载 ZIP</a>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-autolike-v1.2.1&#x2F;aurabot-plugin-autolike-v1.2.1.zip" download>下载 ZIP</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;autolike&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
         <span class="meta">6.9 KB</span>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -405,12 +409,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="查余额 shangxueink&#x2F;balance balance shangxueink shangxueink 在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。 工具 tool plugin  联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="查余额 shangxueink&#x2F;balance balance shangxueink shangxueink 在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。 工具 tool plugin  联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>查余额</h2>
       <p class="meta">v1.0.5 · 工具 · shangxueink&#x2F;balance</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">在受信任的私聊里查询 DeepSeek 官方和中转站账户余额。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -425,18 +430,19 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="网上冲浪 shangxueink&#x2F;bilibili-browse bilibili-browse shangxueink  指定一个机器人按人格兴趣浏览 B 站、抖音、小红书、小黑盒和红果短剧，通过订阅推送中心分享给主人或已订阅的群聊 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="bilibili platform-accounts bilibili-browse " data-search="网上冲浪 shangxueink&#x2F;bilibili-browse bilibili-browse shangxueink  指定一个机器人按人格兴趣浏览 B 站、抖音、小红书、小黑盒和红果短剧，通过订阅推送中心分享给主人或已订阅的群聊 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T15:57:01.597Z" data-owner="shangxueink">
       <h2>网上冲浪</h2>
-      <p class="meta">v1.4.1 · 聊天互动 · shangxueink&#x2F;bilibili-browse</p>
-      <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
+      <p class="meta">v1.4.2 · 聊天互动 · shangxueink&#x2F;bilibili-browse</p>
+      <time class="meta" datetime="2026-12-19T15:57:01.597Z" hidden></time>
       <p class="desc">指定一个机器人按人格兴趣浏览 B 站、抖音、小红书、小黑盒和红果短剧，通过订阅推送中心分享给主人或已订阅的群聊</p>
       <div class="pills">
+        <span>service:bilibili</span><span>service:platform-accounts</span><span>service:bilibili-browse</span>
         <span>全平台</span>
         
       </div>
       <p class="meta">会用到：联网、读写本机文件、读写插件配置（含账号 Cookie）</p>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-browse-v1.4.1&#x2F;aurabot-plugin-bilibili-browse-v1.4.1.zip" download>下载 ZIP</a>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-bilibili-browse-v1.4.2&#x2F;aurabot-plugin-bilibili-browse-v1.4.2.zip" download>下载 ZIP</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;bilibili-browse&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
         <span class="meta">84.6 KB</span>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -445,12 +451,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="哔哩哔哩动态订阅 shangxueink&#x2F;bilibili-dynamic bilibili-dynamic shangxueink shangxueink 按 UP 主订阅哔哩哔哩图文动态，支持群聊、本人私聊及引用推送退订。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="哔哩哔哩动态订阅 shangxueink&#x2F;bilibili-dynamic bilibili-dynamic shangxueink shangxueink 按 UP 主订阅哔哩哔哩图文动态，支持群聊、本人私聊及引用推送退订。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>哔哩哔哩动态订阅</h2>
       <p class="meta">v1.0.8 · 聊天互动 · shangxueink&#x2F;bilibili-dynamic</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">按 UP 主订阅哔哩哔哩图文动态，支持群聊、本人私聊及引用推送退订。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -465,18 +472,19 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="JSONL 数据库 shangxueink&#x2F;database-jsonl database-jsonl shangxueink  以 JSONL 事务日志保存 AuraBot 插件数据。支持与 SQLite 校验迁移。 服务 · 管理 manage service  读写本机文件 filesystem * 全平台 " data-categories="service manage " data-updated="2026-12-15T09:37:52.226Z" data-owner="shangxueink">
+    <article class="card" data-services="database-backend " data-search="JSONL 数据库 shangxueink&#x2F;database-jsonl database-jsonl shangxueink  以 JSONL 事务日志保存 AuraBot 插件数据。支持与 SQLite 校验迁移。 服务 · 管理 manage service  读写本机文件 filesystem * 全平台 " data-categories="service manage " data-updated="2026-12-19T15:57:01.597Z" data-owner="shangxueink">
       <h2>JSONL 数据库</h2>
-      <p class="meta">v3.0.9 · 服务 · 管理 · shangxueink&#x2F;database-jsonl</p>
-      <time class="meta" datetime="2026-12-15T09:37:52.226Z" hidden></time>
+      <p class="meta">v3.0.10 · 服务 · 管理 · shangxueink&#x2F;database-jsonl</p>
+      <time class="meta" datetime="2026-12-19T15:57:01.597Z" hidden></time>
       <p class="desc">以 JSONL 事务日志保存 AuraBot 插件数据。支持与 SQLite 校验迁移。</p>
       <div class="pills">
+        <span>service:database-backend</span>
         <span>全平台</span>
         
       </div>
       <p class="meta">会用到：读写本机文件</p>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-database-jsonl-v3.0.9&#x2F;aurabot-plugin-database-jsonl-v3.0.9.zip" download>下载 ZIP</a>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-database-jsonl-v3.0.10&#x2F;aurabot-plugin-database-jsonl-v3.0.10.zip" download>下载 ZIP</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;database-jsonl&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
         <span class="meta">3.4 KB</span>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -485,12 +493,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="操作设备 shangxueink&#x2F;device-control device-control shangxueink shangxueink 供主人在私聊通过截图操作 Windows、Linux 桌面或 ADB 安卓设备。 桌面 desktop plugin  启动其他程序、读写本机文件、读写插件配置（含账号 Cookie） process filesystem plugin-config * 全平台 " data-categories="desktop " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="操作设备 shangxueink&#x2F;device-control device-control shangxueink shangxueink 供主人在私聊通过截图操作 Windows、Linux 桌面或 ADB 安卓设备。 桌面 desktop plugin  启动其他程序、读写本机文件、读写插件配置（含账号 Cookie） process filesystem plugin-config * 全平台 " data-categories="desktop " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>操作设备</h2>
       <p class="meta">v1.0.4 · 桌面 · shangxueink&#x2F;device-control</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">供主人在私聊通过截图操作 Windows、Linux 桌面或 ADB 安卓设备。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -505,12 +514,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink shangxueink 用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。 聊天互动 social plugin 社交 联网 network qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="表情回应 shangxueink&#x2F;emoji-react emoji-react shangxueink shangxueink 用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。 聊天互动 social plugin 社交 联网 network qq onebot qq onebot " data-categories="social " data-updated="2026-12-12T19:55:29.400Z" data-owner="shangxueink">
       <h2>表情回应</h2>
       <p class="meta">v1.0.4 · 聊天互动 · shangxueink&#x2F;emoji-react</p>
       <time class="meta" datetime="2026-12-12T19:55:29.400Z" hidden></time>
       <p class="desc">用指定的表情回应当前 QQ 或 OneBot 群聊中的一条消息。</p>
       <div class="pills">
+        
         <span>qq</span><span>onebot</span>
         
       </div>
@@ -525,12 +535,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="群聊黑历史 shangxueink&#x2F;group-moments group-moments shangxueink shangxueink 群聊接梗，把本群刚刚说过的原话排成一张手机聊天截图。 聊天互动 social plugin 社交  * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="群聊黑历史 shangxueink&#x2F;group-moments group-moments shangxueink shangxueink 群聊接梗，把本群刚刚说过的原话排成一张手机聊天截图。 聊天互动 social plugin 社交  * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>群聊黑历史</h2>
       <p class="meta">v1.0.1 · 聊天互动 · shangxueink&#x2F;group-moments</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">群聊接梗，把本群刚刚说过的原话排成一张手机聊天截图。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -545,32 +556,34 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="说人话 shangxueink&#x2F;human human shangxueink shangxueink 让聊天回复先回答问题，保留角色口吻，用自然的中文说清楚。 聊天互动 social plugin 社交  * 全平台 " data-categories="social " data-updated="2026-12-17T01:37:59.214Z" data-owner="shangxueink">
-      <h2>说人话</h2>
-      <p class="meta">v1.0.0 · 聊天互动 · shangxueink&#x2F;human</p>
-      <time class="meta" datetime="2026-12-17T01:37:59.214Z" hidden></time>
-      <p class="desc">让聊天回复先回答问题，保留角色口吻，用自然的中文说清楚。</p>
+    <article class="card" data-services="" data-search="说人话 · 系统提示词 shangxueink&#x2F;human human shangxueink shangxueink 为不同机器人选择一份或多份本地 Markdown，作为固定系统提示词。 系统提示词 prompt plugin   * 全平台 " data-categories="prompt " data-updated="2026-12-19T15:57:01.597Z" data-owner="shangxueink">
+      <h2>说人话 · 系统提示词</h2>
+      <p class="meta">v1.1.0 · 系统提示词 · shangxueink&#x2F;human</p>
+      <time class="meta" datetime="2026-12-19T15:57:01.597Z" hidden></time>
+      <p class="desc">为不同机器人选择一份或多份本地 Markdown，作为固定系统提示词。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
       
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-human-v1.0.0&#x2F;aurabot-plugin-human-v1.0.0.zip" download>下载 ZIP</a>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-human-v1.1.0&#x2F;aurabot-plugin-human-v1.1.0.zip" download>下载 ZIP</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;human&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
-        <span class="meta">11.0 KB</span>
+        <span class="meta">18.1 KB</span>
         <button type="button" class="owner" data-owner="shangxueink"
               aria-label="筛选作者 shangxueink" title="查看 @shangxueink 的作品">
               <span aria-hidden="true">S</span>
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="谁提到了我 shangxueink&#x2F;mentions-catchup mentions-catchup shangxueink shangxueink 记录本群提及历史，按用户查询、引用原消息。 聊天互动 social plugin 社交 读写本机文件、读写插件配置（含账号 Cookie） filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="谁提到了我 shangxueink&#x2F;mentions-catchup mentions-catchup shangxueink shangxueink 记录本群提及历史，按用户查询、引用原消息。 聊天互动 social plugin 社交 读写本机文件、读写插件配置（含账号 Cookie） filesystem plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>谁提到了我</h2>
       <p class="meta">v1.0.5 · 聊天互动 · shangxueink&#x2F;mentions-catchup</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">记录本群提及历史，按用户查询、引用原消息。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -585,12 +598,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="指令切换模型 shangxueink&#x2F;model-switch model-switch shangxueink shangxueink 主人通过聊天指令查看、切换或恢复当前会话的模型。 工具 tool plugin  读写插件配置（含账号 Cookie） plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="指令切换模型 shangxueink&#x2F;model-switch model-switch shangxueink shangxueink 主人通过聊天指令查看、切换或恢复当前会话的模型。 工具 tool plugin  读写插件配置（含账号 Cookie） plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
       <h2>指令切换模型</h2>
       <p class="meta">v2.0.1 · 工具 · shangxueink&#x2F;model-switch</p>
       <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">主人通过聊天指令查看、切换或恢复当前会话的模型。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -605,12 +619,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="新年配色方案 shangxueink&#x2F;new-year-themes new-year-themes shangxueink  为控制台添加朱砂春联和元宵灯市两套春节配色。 创作 creative plugin   * 全平台 " data-categories="creative " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="新年配色方案 shangxueink&#x2F;new-year-themes new-year-themes shangxueink  为控制台添加朱砂春联和元宵灯市两套春节配色。 创作 creative plugin   * 全平台 " data-categories="creative " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
       <h2>新年配色方案</h2>
       <p class="meta">v2.0.6 · 创作 · shangxueink&#x2F;new-year-themes</p>
       <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">为控制台添加朱砂春联和元宵灯市两套春节配色。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -625,18 +640,19 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="语音点歌 shangxueink&#x2F;playmusic playmusic shangxueink shangxueink 搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。 聊天互动 social plugin 社交 读写本机文件、联网、启动其他程序 filesystem network process * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="语音点歌 shangxueink&#x2F;playmusic playmusic shangxueink shangxueink 搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。 聊天互动 social plugin 社交 读写本机文件、联网、启动其他程序 filesystem network process * 全平台 " data-categories="social " data-updated="2026-12-19T15:57:01.597Z" data-owner="shangxueink">
       <h2>语音点歌</h2>
-      <p class="meta">v2.0.3 · 聊天互动 · shangxueink&#x2F;playmusic</p>
-      <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
+      <p class="meta">v2.0.4 · 聊天互动 · shangxueink&#x2F;playmusic</p>
+      <time class="meta" datetime="2026-12-19T15:57:01.597Z" hidden></time>
       <p class="desc">搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
       <p class="meta">会用到：读写本机文件、联网、启动其他程序</p>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-playmusic-v2.0.3&#x2F;aurabot-plugin-playmusic-v2.0.3.zip" download>下载 ZIP</a>
+        <a class="primary" href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;releases&#x2F;download&#x2F;aurabot-plugin-playmusic-v2.0.4&#x2F;aurabot-plugin-playmusic-v2.0.4.zip" download>下载 ZIP</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;modules&#x2F;playmusic&#x2F;package.json" target="_blank" rel="noreferrer noopener" title="在 GitHub 查看 package.json">源码 ↗</a>
         <span class="meta">22.7 KB</span>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -645,12 +661,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="QQ 工具箱 shangxueink&#x2F;qq-toolkit qq-toolkit shangxueink  权限 4 及以上可使用 QQ 群管、资料、好友与入群申请工具。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="QQ 工具箱 shangxueink&#x2F;qq-toolkit qq-toolkit shangxueink  权限 4 及以上可使用 QQ 群管、资料、好友与入群申请工具。 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>QQ 工具箱</h2>
       <p class="meta">v2.0.2 · 聊天互动 · shangxueink&#x2F;qq-toolkit</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">权限 4 及以上可使用 QQ 群管、资料、好友与入群申请工具。</p>
       <div class="pills">
+        
         <span>qq</span><span>onebot</span>
         
       </div>
@@ -665,12 +682,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="QQ 空间 shangxueink&#x2F;qzone qzone shangxueink  按 QQ 机器人账号写空间日记、回复评论并浏览好友动态 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="QQ 空间 shangxueink&#x2F;qzone qzone shangxueink  按 QQ 机器人账号写空间日记、回复评论并浏览好友动态 聊天互动 social plugin 社交 联网、读写本机文件、读写插件配置（含账号 Cookie） network filesystem plugin-config qq onebot qq onebot " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>QQ 空间</h2>
       <p class="meta">v2.0.2 · 聊天互动 · shangxueink&#x2F;qzone</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">按 QQ 机器人账号写空间日记、回复评论并浏览好友动态</p>
       <div class="pills">
+        
         <span>qq</span><span>onebot</span>
         
       </div>
@@ -685,12 +703,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="GIF 图片倒放 shangxueink&#x2F;reverse-gif reverse-gif shangxueink shangxueink 发送「倒放GIF」后上传动图，通过 FFmpeg 倒放并以图片回复。 工具 tool plugin  联网、读写本机文件、启动其他程序 network filesystem process * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="GIF 图片倒放 shangxueink&#x2F;reverse-gif reverse-gif shangxueink shangxueink 发送「倒放GIF」后上传动图，通过 FFmpeg 倒放并以图片回复。 工具 tool plugin  联网、读写本机文件、启动其他程序 network filesystem process * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>GIF 图片倒放</h2>
       <p class="meta">v2.0.8 · 工具 · shangxueink&#x2F;reverse-gif</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">发送「倒放GIF」后上传动图，通过 FFmpeg 倒放并以图片回复。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -705,12 +724,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="洛克王国购买订阅插件 shangxueink&#x2F;roco-merchant roco-merchant shangxueink shangxueink 查询洛克王国远行商人的在售商品，在群聊或本人私聊开启定时播报。 聊天互动 social plugin 社交 联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="洛克王国购买订阅插件 shangxueink&#x2F;roco-merchant roco-merchant shangxueink shangxueink 查询洛克王国远行商人的在售商品，在群聊或本人私聊开启定时播报。 聊天互动 social plugin 社交 联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>洛克王国购买订阅插件</h2>
       <p class="meta">v1.0.7 · 聊天互动 · shangxueink&#x2F;roco-merchant</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">查询洛克王国远行商人的在售商品，在群聊或本人私聊开启定时播报。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -725,12 +745,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="Steam 好友状态订阅 shangxueink&#x2F;steam-friend-status steam-friend-status shangxueink shangxueink 批量查询 Steam 玩家的游戏状态，在群聊或本人私聊订阅开始、切换和结束游戏的播报。 聊天互动 social plugin 社交 联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="Steam 好友状态订阅 shangxueink&#x2F;steam-friend-status steam-friend-status shangxueink shangxueink 批量查询 Steam 玩家的游戏状态，在群聊或本人私聊订阅开始、切换和结束游戏的播报。 聊天互动 social plugin 社交 联网、读写插件配置（含账号 Cookie） network plugin-config * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>Steam 好友状态订阅</h2>
       <p class="meta">v1.0.12 · 聊天互动 · shangxueink&#x2F;steam-friend-status</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">批量查询 Steam 玩家的游戏状态，在群聊或本人私聊订阅开始、切换和结束游戏的播报。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -745,12 +766,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="转告主人反馈 shangxueink&#x2F;tell-owner tell-owner shangxueink shangxueink 群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人 聊天互动 social plugin 社交 读写插件配置（含账号 Cookie）、读写本机文件、联网、使用插件内部接口 plugin-config filesystem network plugin-internals * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="转告主人反馈 shangxueink&#x2F;tell-owner tell-owner shangxueink shangxueink 群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人 聊天互动 social plugin 社交 读写插件配置（含账号 Cookie）、读写本机文件、联网、使用插件内部接口 plugin-config filesystem network plugin-internals * 全平台 " data-categories="social " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>转告主人反馈</h2>
       <p class="meta">v2.0.2 · 聊天互动 · shangxueink&#x2F;tell-owner</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">群里&#x2F;私聊有人托话，记成工单送达主人；主人处理完，机器人自己找对工单回群引用原消息告诉本人</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -765,12 +787,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="网页搜索 shangxueink&#x2F;web-search web-search shangxueink shangxueink 使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 AI。 工具 tool plugin  联网、启动其他程序、读写插件配置（含账号 Cookie） network process plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="网页搜索 shangxueink&#x2F;web-search web-search shangxueink shangxueink 使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 AI。 工具 tool plugin  联网、启动其他程序、读写插件配置（含账号 Cookie） network process plugin-config * 全平台 " data-categories="tool " data-updated="2026-12-19T11:36:31.788Z" data-owner="shangxueink">
       <h2>网页搜索</h2>
       <p class="meta">v2.0.7 · 工具 · shangxueink&#x2F;web-search</p>
       <time class="meta" datetime="2026-12-19T11:36:31.788Z" hidden></time>
       <p class="desc">使用本机浏览器搜索网页，把结果标题、摘要和链接返回给 AI。</p>
       <div class="pills">
+        
         <span>全平台</span>
         
       </div>
@@ -785,12 +808,13 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
               <img src="https://avatars.githubusercontent.com/shangxueink?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
             </button>      </footer>
     </article>
-    <article class="card" data-search="WebQQ shangxueink&#x2F;webqq webqq shangxueink  在控制台打开本机托管的 Stapxs QQ Lite，连接你的 OneBot 服务 逛平台 platform plugin  联网 network qq qq " data-categories="platform " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
+    <article class="card" data-services="" data-search="WebQQ shangxueink&#x2F;webqq webqq shangxueink  在控制台打开本机托管的 Stapxs QQ Lite，连接你的 OneBot 服务 逛平台 platform plugin  联网 network qq qq " data-categories="platform " data-updated="2026-12-12T16:41:09.764Z" data-owner="shangxueink">
       <h2>WebQQ</h2>
       <p class="meta">v2.0.1 · 逛平台 · shangxueink&#x2F;webqq</p>
       <time class="meta" datetime="2026-12-12T16:41:09.764Z" hidden></time>
       <p class="desc">在控制台打开本机托管的 Stapxs QQ Lite，连接你的 OneBot 服务</p>
       <div class="pills">
+        
         <span>qq</span>
         
       </div>
@@ -866,7 +890,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
       <div class="pills"><span>二次元</span><span>卡拉彼丘</span><span>猫娘</span><span>活泼</span><span>治愈</span></div>
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard1.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohuicard2.png" alt="小绘精灵人设参考图" referrerpolicy="no-referrer"></template>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;2d1170e96c7c2ba734ccc838873f0d1e5b490b67&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19395" data-digest="38c9267eb077ba39689856cd92389d57f6405b59f1a65f8a3987e5cc2a633466">下载文件</a>
+        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;db2beac7ff91517374b15ddd2191a9ef447bbcd1&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" download="xiaohui.md" data-size="19395" data-digest="38c9267eb077ba39689856cd92389d57f6405b59f1a65f8a3987e5cc2a633466">下载文件</a>
         <a href="#personas/xiaohui" data-preview hidden>查看原文</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;xiaohui&#x2F;xiaohui.md" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -882,7 +906,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
       <div class="pills"><span>二次元</span><span>蔚蓝档案</span><span>勇者</span><span>可爱</span><span>游戏</span></div>
       <template class="ps-reference-template"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_1.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_2.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"><img src="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;104652_3.jpg" alt="爱丽丝人设参考图" referrerpolicy="no-referrer"></template>
       <footer>
-        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;2d1170e96c7c2ba734ccc838873f0d1e5b490b67&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16655" data-digest="4beb138a560fe723bd971299455bf89d245d54dce01e4c5157203f6c088a1333">下载文件</a>
+        <a class="primary" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;db2beac7ff91517374b15ddd2191a9ef447bbcd1&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" download="alice.md" data-size="16655" data-digest="4beb138a560fe723bd971299455bf89d245d54dce01e4c5157203f6c088a1333">下载文件</a>
         <a href="#personas/alice" data-preview hidden>查看原文</a>
         <a href="https:&#x2F;&#x2F;github.com&#x2F;shangxueink&#x2F;dsh-aurabot-qq-market-dev-plugins&#x2F;blob&#x2F;main&#x2F;data&#x2F;personas&#x2F;alice&#x2F;alice.md" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
         <button type="button" class="owner" data-owner="shangxueink"
@@ -983,6 +1007,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
   function market(panel, name) {
     const items = Array.from(panel.querySelectorAll('article'), (el) => ({
       el,
+      services: (el.dataset.services || '').toLowerCase().split(/\s+/).filter(Boolean),
       text: [el.dataset.search || el.dataset.persona, el.dataset.owner].join(' ').toLowerCase(),
       owner: el.dataset.owner.toLowerCase(),
       updated: Date.parse(el.dataset.updated) || 0,
@@ -1120,7 +1145,9 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
   function matches(item, term) {
     if (term.prefix !== undefined) return item.owner.startsWith(term.prefix)
     if (term.owner && term.owner !== item.owner) return false
-    return term.text.split(/\s+/).every((word) => item.text.includes(word))
+    return term.text.split(/\s+/).every((word) => word.startsWith('service:') && current.panel === plugins
+      ? item.services.some(id => word === 'service:' || id === word.slice(8))
+      : item.text.includes(word))
   }
 
   function hasTerm(raw) {
@@ -1160,7 +1187,7 @@ footer { padding-top: 12px; margin-top: auto; gap: 12px; font-size: 13px; }
     clear.hidden = !list.length
     search.placeholder = terms.length
       ? '继续搜索' + current.name
-      : '搜索' + current.name + '或输入 author:用户名'
+      : '搜索' + current.name + '或输入 author:用户名' + (current.panel === plugins ? '、service:服务名' : '')
     visible = current.items.filter((item) => {
       if (
         current.panel === plugins &&
