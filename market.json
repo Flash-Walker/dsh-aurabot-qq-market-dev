@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-19T08:26:22.263Z",
+  "generatedAt": "2026-12-19T09:08:43.068Z",
   "entries": [
     {
       "id": "accomplish07zrh-eng/mail",
@@ -68,6 +68,39 @@
         "mirror": "artifacts/508d8253ac892a4459e5d58a506d4226db5c3b2c11248b16359d6609a0fbdbfd.zip"
       },
       "source": "https://github.com/accomplish07zrh-eng/dsh-aurabot-town/blob/main/modules/town-fish/package.json",
+      "verified": false
+    },
+    {
+      "id": "accomplish07zrh-eng/vault",
+      "owner": "accomplish07zrh-eng",
+      "name": "vault",
+      "packageName": "@accomplish07zrh-eng/vault",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-19T09:08:43.068Z",
+      "displayName": "安全凭证库",
+      "description": "在管理面板中加密保存账号、密码和备注，支持个人库、按 Bot 分库、自动锁定与加密备份。无需将密码发给机器人。",
+      "panel": "./dist/panel.js",
+      "category": "tool",
+      "capabilities": [
+        "filesystem"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "provides": [],
+      "requires": [],
+      "minPluginVersion": "2.0.0-beta.48",
+      "api": 3,
+      "license": "MIT",
+      "author": "accomplish07zrh-eng",
+      "artifact": {
+        "url": "https://github.com/accomplish07zrh-eng/dsh-aurabot-vault/releases/download/vault-v1.0.0/vault-v1.0.0.zip",
+        "sha256": "32e8f025f452b6699d0c99ba8d7436c2b5bd1be953618ecc1639749eff74b1af",
+        "size": 11166,
+        "mirror": "artifacts/32e8f025f452b6699d0c99ba8d7436c2b5bd1be953618ecc1639749eff74b1af.zip"
+      },
+      "source": "https://github.com/accomplish07zrh-eng/dsh-aurabot-vault/blob/main/modules/vault/package.json",
       "verified": false
     },
     {
