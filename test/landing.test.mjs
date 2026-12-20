@@ -26,13 +26,23 @@ test('the standalone landing page renders cards and reports before JavaScript ru
     failures: [{ reason: 'x < y', source: entry.source }],
     renamed: [{ from: 'a', to: 'b' }],
   })
+  assert.doesNotMatch(html, /class="(?:glyph|thumbnail|picture)\b/)
   assert.match(html, /data-services="tts bilibili "/)
   assert.match(html, /<span>service:tts<\/span>/)
   assert.match(html, /<h2>&lt;em&gt;演示/)
   assert.match(html, /“你好” &amp; {{count}}/)
   assert.match(html, /2\.0 KB/)
-  assert.match(html, /data-category="tool" aria-pressed="false">工具/)
-  assert.match(html, /data-category="service" aria-pressed="false">服务/)
+  const categories = html
+    .slice(html.indexOf('<aside'), html.indexOf('</aside>'))
+    .replace(/<svg[\s\S]*?<\/svg>/g, '')
+  assert.match(
+    categories,
+    /data-category="tool" aria-pressed="false"><span>工具<\/span><small>1<\/small>/,
+  )
+  assert.match(
+    categories,
+    /data-category="service" aria-pressed="false"><span>服务<\/span><small>1<\/small>/,
+  )
   assert.match(html, /data-categories="service tool /)
   assert.match(html, /<span>全平台<\/span>/)
   assert.match(html, /aria-label="筛选作者 alice"/)
@@ -103,4 +113,51 @@ test('人格搜索包含简介和标签，预览图使用图片直链', () => {
     html.replaceAll('&#x2F;', '/'),
     /<img src="https:\/\/raw\.githubusercontent\.com\/test\/cards\/main\/whale.webp"/,
   )
+})
+
+test('索引文字不能结束数据脚本，特殊替换字符和标签能原样还原', () => {
+  const name = '</script><script>demo()</script>$&<!--app-->'
+  const html = renderLanding({
+    index: {
+      generatedAt,
+      entries: [],
+      scripts: [{ id: 'demo', name, source: 'https://example.com/demo' }],
+    },
+    failures: [],
+    renamed: [],
+  })
+  const json = html.match(
+    /<script id="market-data" type="application\/json">([\s\S]*?)<\/script>/,
+  )[1]
+  assert.doesNotMatch(html, /<script>demo/)
+  assert.equal(JSON.parse(json).scripts[0].name, name)
+})
+
+test('分类按插件去重，服务与分类同名时只统计一次，下载保留原仓库入口', () => {
+  const entry = {
+    id: 'owner/voice',
+    name: 'voice',
+    owner: 'owner',
+    kind: 'service',
+    category: 'service',
+    version: '1.2.0',
+    displayName: '语音',
+    platforms: ['*'],
+    capabilities: ['network'],
+    source: 'https://github.com/owner/test',
+    artifact: {
+      url: 'https://github.com/owner/test/releases/download/test/file.zip',
+      mirror: 'artifacts/file.zip',
+      size: 512,
+    },
+  }
+  const html = renderLanding({
+    index: { generatedAt, entries: [entry] },
+    failures: [],
+    renamed: [],
+  })
+  assert.equal(html.match(/data-category="service"/g)?.length, 1)
+  assert.ok(html.includes('<span>服务</span><small>1</small>'))
+  assert.ok(html.includes('href="./artifacts/file.zip" download="voice-1.2.0.zip"'))
+  assert.ok(html.includes('href="' + entry.artifact.url + '"'))
 })

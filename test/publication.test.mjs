@@ -79,7 +79,7 @@ test('发布索引时跳过有问题的条目，继续发布后续插件及其 Z
   assert.doesNotMatch(await readFile(join(output, 'index.html'), 'utf8'), /This body stays/)
   assert.match(
     await readFile(join(output, 'index.html'), 'utf8'),
-    /&lt;script&gt;demo\(\)&lt;&#x2F;script&gt;/,
+    /&lt;script&gt;demo\(\)&lt;\/script&gt;/,
   )
   assert.deepEqual(
     entries.map(({ id, version }) => [id, version]),

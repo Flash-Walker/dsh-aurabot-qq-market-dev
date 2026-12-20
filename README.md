@@ -6,7 +6,7 @@
 
 ## 投稿
 
-把作品的 GitHub 文件链接加到对应的收录表，提交 Pull Request 即可。
+把作品的 GitHub 文件链接加到对应的收录表，每行填写一个用英文双引号包住的 URL，不加逗号、注释或空行，然后提交 Pull Request。
 
 [插件](data/registry/registry.jsonl) · [脚本](data/registry/scripts.jsonl) · [人格](data/registry/personas.jsonl) · [投稿与发布指南](https://aureth-labs.github.io/dsh-aurabot-qq-docs/dev/market-publish)
 
