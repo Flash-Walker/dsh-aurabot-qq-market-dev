@@ -1,17 +1,11 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-20T11:32:11.247Z
-- 收录成功：25
+- 生成时间：2026-12-20T11:34:07.729Z
+- 收录成功：26
 - 收录人格：2
 - 收录脚本：3
-- 跳过（清单或发行包无效）：1
+- 跳过（清单或发行包无效）：0
 - 重命名（id 冲突）：0
-
-## 跳过
-
-| 来源 | id | 原因 |
-| --- | --- | --- |
-| https://github.com/Moblice/aurabot-wet-dry/blob/main/modules/gan-shi-fen-li/package.json |  | HTTP 404 Not Found |
 
 ## 已收录
 
@@ -20,6 +14,7 @@
 | accomplish07zrh-eng/mail | 1.1.0 | tool | 未审核 |
 | accomplish07zrh-eng/town-fish | 1.2.0 | social | 未审核 |
 | accomplish07zrh-eng/vault | 1.0.0 | tool | 未审核 |
+| moblice/sheng-tai-yu-tang | 1.1.0 | tool | 未审核 |
 | qiyanyan2037-web/map-tools | 1.0.1 | tool | 未审核 |
 | shangxueink/autolike | 1.2.1 | social | 未审核 |
 | shangxueink/balance | 1.0.5 | tool | 未审核 |
