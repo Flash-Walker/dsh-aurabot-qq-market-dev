@@ -8,6 +8,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   service: '服务',
   platform: '逛平台',
   social: '聊天互动',
+  prompt: '系统提示词',
   creative: '创作',
   desktop: '桌面',
   manage: '管理',
