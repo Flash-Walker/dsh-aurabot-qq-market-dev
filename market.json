@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-20T11:44:25.634Z",
+  "generatedAt": "2026-12-20T15:46:50.413Z",
   "entries": [
     {
       "id": "accomplish07zrh-eng/mail",
@@ -108,8 +108,8 @@
       "owner": "moblice",
       "name": "sheng-tai-yu-tang",
       "packageName": "@moblice/sheng-tai-yu-tang",
-      "version": "1.1.0",
-      "updatedAt": "2026-12-20T11:34:07.729Z",
+      "version": "1.2.0",
+      "updatedAt": "2026-12-20T15:46:50.413Z",
       "displayName": "生态鱼塘",
       "description": "生态鱼塘：主聊天负责唠嗑，鱼塘负责干活。按鱼塘繁荣度养着一排鱼苗窗口，杂活丢给空闲鱼苗；鱼苗干满长大线会换观赏鱼名字，鱼塘满了排队、添鱼或请小虾米，默认仅主人可用。",
       "panel": "./dist/panel.js",
@@ -127,15 +127,15 @@
       ],
       "provides": [],
       "requires": [],
-      "minPluginVersion": "2.0.0-beta.48",
+      "minPluginVersion": "2.0.0-beta.54",
       "api": 3,
       "license": "MIT",
       "author": "Moblice",
       "artifact": {
-        "url": "https://github.com/Moblice/aurabot-wet-dry/releases/download/moblice-sheng-tai-yu-tang-v1.1.0/moblice-sheng-tai-yu-tang-v1.1.0.zip",
-        "sha256": "3264a19fa5ed0e8fd668a6efd2a8b60be07a821925639422f34be6315ad42ca8",
-        "size": 46285,
-        "mirror": "artifacts/3264a19fa5ed0e8fd668a6efd2a8b60be07a821925639422f34be6315ad42ca8.zip"
+        "url": "https://github.com/Moblice/aurabot-wet-dry/releases/download/moblice-sheng-tai-yu-tang-v1.2.0/moblice-sheng-tai-yu-tang-v1.2.0.zip",
+        "sha256": "b81fd66d60a6075fe4e4cf63c23d5fbc147ebf38d9219b39288ba541d82eda18",
+        "size": 46327,
+        "mirror": "artifacts/b81fd66d60a6075fe4e4cf63c23d5fbc147ebf38d9219b39288ba541d82eda18.zip"
       },
       "source": "https://github.com/Moblice/aurabot-wet-dry/blob/main/modules/sheng-tai-yu-tang/package.json",
       "verified": false
@@ -597,8 +597,8 @@
       "owner": "shangxueink",
       "name": "playmusic",
       "packageName": "@aurabot-plugin/playmusic",
-      "version": "2.0.4",
-      "updatedAt": "2026-12-19T15:57:01.597Z",
+      "version": "2.0.5",
+      "updatedAt": "2026-12-20T15:46:50.413Z",
       "displayName": "语音点歌",
       "description": "搜索哔哩哔哩或网易云的歌曲，在当前会话发送语音条或可下载的 MP3 文件。",
       "panel": "./dist/panel.js",
@@ -614,15 +614,15 @@
       ],
       "provides": [],
       "requires": [],
-      "minPluginVersion": "2.0.0-beta.51",
+      "minPluginVersion": "2.0.0-beta.56",
       "api": 3,
       "license": "MIT",
       "author": "shangxueink",
       "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-playmusic-v2.0.4/aurabot-plugin-playmusic-v2.0.4.zip",
-        "sha256": "9fb69d1caec602a63381102a2b962d6769533d52b74d24f290422b1236370629",
-        "size": 23218,
-        "mirror": "artifacts/9fb69d1caec602a63381102a2b962d6769533d52b74d24f290422b1236370629.zip"
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-playmusic-v2.0.5/aurabot-plugin-playmusic-v2.0.5.zip",
+        "sha256": "4ad438318d0231a97180d387577c32b15d4b3f943da6625e2a2e9559322ff21c",
+        "size": 23199,
+        "mirror": "artifacts/4ad438318d0231a97180d387577c32b15d4b3f943da6625e2a2e9559322ff21c.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/playmusic/package.json",
       "verified": false
@@ -934,7 +934,7 @@
       "size": 19395,
       "sha256": "38c9267eb077ba39689856cd92389d57f6405b59f1a65f8a3987e5cc2a633466",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/xiaohui/xiaohui.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/personas/xiaohui/xiaohui.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/85370b7231d29c07322b9953639c7a417fdf5fb6/data/personas/xiaohui/xiaohui.md"
     },
     {
       "id": "alice",
@@ -955,7 +955,7 @@
       "size": 16655,
       "sha256": "4beb138a560fe723bd971299455bf89d245d54dce01e4c5157203f6c088a1333",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/alice/alice.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/personas/alice/alice.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/85370b7231d29c07322b9953639c7a417fdf5fb6/data/personas/alice/alice.md"
     }
   ],
   "scripts": [
@@ -971,7 +971,7 @@
         "实用工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/bv-parse.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/bv-parse.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/85370b7231d29c07322b9953639c7a417fdf5fb6/data/scripts/bv-parse.js",
       "mirror": "artifacts/0173d6882ca5682a98cb8981fabd534766a01f8d5a9827bc07f1024a0247e304.js",
       "size": 11069,
       "sha256": "0173d6882ca5682a98cb8981fabd534766a01f8d5a9827bc07f1024a0247e304"
@@ -987,7 +987,7 @@
         "基础工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/ping.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/ping.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/85370b7231d29c07322b9953639c7a417fdf5fb6/data/scripts/ping.js",
       "mirror": "artifacts/9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313.js",
       "size": 690,
       "sha256": "9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313"
@@ -1003,7 +1003,7 @@
         "效率工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/remind.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/remind.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/85370b7231d29c07322b9953639c7a417fdf5fb6/data/scripts/remind.js",
       "mirror": "artifacts/6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775.js",
       "size": 1361,
       "sha256": "6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775"
