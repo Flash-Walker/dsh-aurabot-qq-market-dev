@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs'
-import Mustache from 'mustache'
+import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
+import { App, BrandIcon } from './landing/App.js'
 import { asRawView, type BuildResult } from './build.js'
 import type { MarketEntry } from './types.js'
 
@@ -51,7 +53,7 @@ function formatTime(iso: string, timeZone: string = TIME_ZONE): string {
 
 const asset = (name: string) => readFileSync(new URL('./landing/' + name, import.meta.url), 'utf8')
 const template = asset('index.html')
-const style = asset('market.css') + '\n' + asset('personas.css')
+const style = asset('market.css')
 const script = asset('market.js')
 
 const CAPABILITY_LABEL: Record<string, string> = {
@@ -112,7 +114,7 @@ function cardView(entry: MarketEntry) {
   }
 }
 
-export function renderLanding({ index, failures, renamed }: BuildResult): string {
+function prepare({ index, failures, renamed }: BuildResult) {
   const personas = (index.personas ?? []).map((card) => ({
     ...card,
     ...publisher(card),
@@ -124,34 +126,37 @@ export function renderLanding({ index, failures, renamed }: BuildResult): string
     sizeLabel: formatSize(item.size),
   }))
   const cards = index.entries.map(cardView)
-  return Mustache.render(
-    template,
-    {
-      style,
-      script,
-      count: cards.length,
-      personas,
-      scripts,
-      categories: [...new Set(cards.flatMap((card) => card.categoryKeys))].map((value) => ({
-        value,
-        label: CATEGORY_LABEL[value] ?? value,
-      })),
-      pageSize: PAGE_SIZE,
-      generatedAt: index.generatedAt,
-      localTime: formatTime(index.generatedAt),
-      cards,
-      failureCount: failures.length,
-      failures: failures.map((row) => ({ ...row, id: row.id ?? '—' })),
-      renameCount: renamed.length,
-      renamed,
-      clean: !failures.length && !renamed.length,
-    },
-    {
-      publisher: `{{#login}}<button type="button" class="owner" data-owner="{{login}}"
-      aria-label="筛选作者 {{login}}" title="查看 @{{login}} 的作品">
-      <span aria-hidden="true">{{initial}}</span>
-      <img src="https://avatars.githubusercontent.com/{{login}}?s=64" alt="" loading="lazy" referrerpolicy="no-referrer">
-    </button>{{/login}}`,
-    },
+
+  return {
+    personas,
+    scripts,
+    categories: [...new Set(cards.flatMap((card) => card.categoryKeys))].map((value) => ({
+      value,
+      label: CATEGORY_LABEL[value] ?? value,
+    })),
+    pageSize: PAGE_SIZE,
+    generatedAt: index.generatedAt,
+    localTime: formatTime(index.generatedAt),
+    cards,
+    failures: failures.map((row) => ({ ...row, id: row.id ?? '—' })),
+    renamed,
+  }
+}
+
+export type LandingData = ReturnType<typeof prepare>
+
+export function renderLanding(result: BuildResult): string {
+  const data = prepare(result)
+  const slots = {
+    style,
+    icon: encodeURIComponent(renderToString(createElement(BrandIcon))),
+    app: renderToString(createElement(App, { data })),
+    // JSON 中的标签不能提前结束 script。用回调替换，保留作者输入的 $& 等文本。
+    data: JSON.stringify(data).replaceAll('<', '\\u003c'),
+    script: script.replace(/<\/script/gi, '<\\/script'),
+  }
+  return template.replace(
+    /<!--(style|icon|app|data|script)-->/g,
+    (_, key: keyof typeof slots) => slots[key],
   )
 }
