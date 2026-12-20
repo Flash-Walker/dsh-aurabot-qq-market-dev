@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-20T03:56:15.294Z",
+  "generatedAt": "2026-12-20T09:24:36.364Z",
   "entries": [
     {
       "id": "accomplish07zrh-eng/mail",
@@ -180,8 +180,8 @@
       "owner": "shangxueink",
       "name": "bilibili-browse",
       "packageName": "@aurabot-plugin/bilibili-browse",
-      "version": "1.4.2",
-      "updatedAt": "2026-12-19T15:57:01.597Z",
+      "version": "1.4.3",
+      "updatedAt": "2026-12-20T09:24:36.364Z",
       "displayName": "网上冲浪",
       "description": "指定一个机器人按人格兴趣浏览 B 站、抖音、小红书、小黑盒和红果短剧，通过订阅推送中心分享给主人或已订阅的群聊",
       "panel": "./dist/panel.js",
@@ -208,10 +208,10 @@
       "license": "MIT",
       "author": "",
       "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-bilibili-browse-v1.4.2/aurabot-plugin-bilibili-browse-v1.4.2.zip",
-        "sha256": "24fc5b039cce7426989547e68cfaf802ce19c089bad116678234b47baf985f89",
-        "size": 86626,
-        "mirror": "artifacts/24fc5b039cce7426989547e68cfaf802ce19c089bad116678234b47baf985f89.zip"
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-bilibili-browse-v1.4.3/aurabot-plugin-bilibili-browse-v1.4.3.zip",
+        "sha256": "af60f5585c3bbf8e3b7e0ffa57e5863ec35f085f71634160bf9f5bc2fcdc627f",
+        "size": 86891,
+        "mirror": "artifacts/af60f5585c3bbf8e3b7e0ffa57e5863ec35f085f71634160bf9f5bc2fcdc627f.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/bilibili-browse/package.json",
       "verified": false
@@ -597,8 +597,8 @@
       "owner": "shangxueink",
       "name": "qzone",
       "packageName": "@aurabot-plugin/qzone",
-      "version": "2.0.2",
-      "updatedAt": "2026-12-19T11:36:31.788Z",
+      "version": "2.0.3",
+      "updatedAt": "2026-12-20T09:24:36.364Z",
       "displayName": "QQ 空间",
       "description": "按 QQ 机器人账号写空间日记、回复评论并浏览好友动态",
       "panel": "./dist/panel.js",
@@ -620,10 +620,10 @@
       "license": "MIT",
       "author": "",
       "artifact": {
-        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-qzone-v2.0.2/aurabot-plugin-qzone-v2.0.2.zip",
-        "sha256": "b2b91e336deb62c7e86bdc1cb428c9c8b13bab0b9eda0f3bf8e011e16a0ece68",
-        "size": 51637,
-        "mirror": "artifacts/b2b91e336deb62c7e86bdc1cb428c9c8b13bab0b9eda0f3bf8e011e16a0ece68.zip"
+        "url": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/releases/download/aurabot-plugin-qzone-v2.0.3/aurabot-plugin-qzone-v2.0.3.zip",
+        "sha256": "905af52ce17155882eb2bde1cdfbfaa45cda1228cd8ef214a8edbb07c12c1c13",
+        "size": 51646,
+        "mirror": "artifacts/905af52ce17155882eb2bde1cdfbfaa45cda1228cd8ef214a8edbb07c12c1c13.zip"
       },
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/modules/qzone/package.json",
       "verified": false
@@ -863,7 +863,7 @@
       "size": 19395,
       "sha256": "38c9267eb077ba39689856cd92389d57f6405b59f1a65f8a3987e5cc2a633466",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/xiaohui/xiaohui.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/db2beac7ff91517374b15ddd2191a9ef447bbcd1/data/personas/xiaohui/xiaohui.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/personas/xiaohui/xiaohui.md"
     },
     {
       "id": "alice",
@@ -884,7 +884,7 @@
       "size": 16655,
       "sha256": "4beb138a560fe723bd971299455bf89d245d54dce01e4c5157203f6c088a1333",
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/personas/alice/alice.md",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/db2beac7ff91517374b15ddd2191a9ef447bbcd1/data/personas/alice/alice.md"
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/personas/alice/alice.md"
     }
   ],
   "scripts": [
@@ -900,7 +900,7 @@
         "实用工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/bv-parse.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/db2beac7ff91517374b15ddd2191a9ef447bbcd1/data/scripts/bv-parse.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/bv-parse.js",
       "mirror": "artifacts/0173d6882ca5682a98cb8981fabd534766a01f8d5a9827bc07f1024a0247e304.js",
       "size": 11069,
       "sha256": "0173d6882ca5682a98cb8981fabd534766a01f8d5a9827bc07f1024a0247e304"
@@ -916,7 +916,7 @@
         "基础工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/ping.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/db2beac7ff91517374b15ddd2191a9ef447bbcd1/data/scripts/ping.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/ping.js",
       "mirror": "artifacts/9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313.js",
       "size": 690,
       "sha256": "9049d75da3943ec03e18bc2b24c33e561f13884f0fdd34bff47c591eda7e0313"
@@ -932,7 +932,7 @@
         "效率工具"
       ],
       "source": "https://github.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/blob/main/data/scripts/remind.js",
-      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/db2beac7ff91517374b15ddd2191a9ef447bbcd1/data/scripts/remind.js",
+      "rawUrl": "https://raw.githubusercontent.com/shangxueink/dsh-aurabot-qq-market-dev-plugins/b683bd43061185a6650d9add5298ccc1fa73cd46/data/scripts/remind.js",
       "mirror": "artifacts/6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775.js",
       "size": 1361,
       "sha256": "6bbec9d2f1026d0dda72593dc4b239a335900dd5f515a8a4bcc7d1bee01b2775"
