@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-20T09:24:36.364Z",
+  "generatedAt": "2026-12-20T11:31:08.340Z",
   "entries": [
     {
       "id": "accomplish07zrh-eng/mail",
@@ -101,6 +101,40 @@
         "mirror": "artifacts/32e8f025f452b6699d0c99ba8d7436c2b5bd1be953618ecc1639749eff74b1af.zip"
       },
       "source": "https://github.com/accomplish07zrh-eng/dsh-aurabot-vault/blob/main/modules/vault/package.json",
+      "verified": false
+    },
+    {
+      "id": "qiyanyan2037-web/map-tools",
+      "owner": "qiyanyan2037-web",
+      "name": "map-tools",
+      "packageName": "@qiyanyan2037-web/map-tools",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-20T11:31:08.340Z",
+      "displayName": "地图工具",
+      "description": "腾讯位置服务地图工具：搜商家（可多商家横向对比）、地址坐标互转、路线规划、距离矩阵、天气。",
+      "panel": "./dist/panel.js",
+      "category": "tool",
+      "capabilities": [
+        "network",
+        "plugin-config"
+      ],
+      "kind": "plugin",
+      "platforms": [
+        "*"
+      ],
+      "provides": [],
+      "requires": [],
+      "minPluginVersion": "2.0.0-beta.26",
+      "api": 3,
+      "license": "MIT",
+      "author": "qiyanyan2037-web",
+      "artifact": {
+        "url": "https://github.com/qiyanyan2037-web/map-tools/releases/download/v1.0.1/map-tools-1.0.1.zip",
+        "sha256": "f17627fd15c63a4e508296f0bb91a78e6c1e19fc181d33c141f94769ee41eaba",
+        "size": 24750,
+        "mirror": "artifacts/f17627fd15c63a4e508296f0bb91a78e6c1e19fc181d33c141f94769ee41eaba.zip"
+      },
+      "source": "https://github.com/qiyanyan2037-web/map-tools/blob/main/modules/map-tools/package.json",
       "verified": false
     },
     {
