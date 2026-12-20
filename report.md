@@ -1,11 +1,17 @@
 # 插件市场构建报告
 
-- 生成时间：2026-12-20T11:31:08.340Z
+- 生成时间：2026-12-20T11:32:11.247Z
 - 收录成功：25
 - 收录人格：2
 - 收录脚本：3
-- 跳过（清单或发行包无效）：0
+- 跳过（清单或发行包无效）：1
 - 重命名（id 冲突）：0
+
+## 跳过
+
+| 来源 | id | 原因 |
+| --- | --- | --- |
+| https://github.com/Moblice/aurabot-wet-dry/blob/main/modules/gan-shi-fen-li/package.json |  | HTTP 404 Not Found |
 
 ## 已收录
 
