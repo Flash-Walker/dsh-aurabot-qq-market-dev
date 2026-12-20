@@ -75,7 +75,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const api = (suffix, method, body) => {
     const args = ['api', path + suffix]
     if (method === 'pages') args.push('--paginate', '--slurp')
-    if (body) args.push('--method', method, '--input', '-', '--silent')
+    if (body) args.push('--method', method, '--input', '-')
     const result = execFileSync('gh', args, {
       encoding: 'utf8',
       input: JSON.stringify(body),
@@ -83,5 +83,23 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     })
     if (!body) return method === 'pages' ? JSON.parse(result).flat() : JSON.parse(result)
   }
-  console.log(review(api))
+  try {
+    console.log(review(api))
+  } catch (error) {
+    // gh 的状态码不区分仓库权限与请求格式错误，保留 API 给出的具体原因。
+    let detail
+    try {
+      detail = JSON.parse(error.stdout)
+    } catch {
+      throw error
+    }
+    const reason = JSON.stringify([detail.message, detail.errors].filter(Boolean))
+    if (/not permitted to approve pull requests/i.test(reason)) {
+      throw new Error(
+        '仓库尚未允许 Actions 审批 PR。请管理员在 Settings → Actions → General → Workflow permissions 中启用 Allow GitHub Actions to create and approve pull requests，再重跑。' +
+          reason,
+      )
+    }
+    throw new Error(reason)
+  }
 }
