@@ -20,10 +20,12 @@ const pr = {
   changed_files: 1,
 }
 
-test('三张收录表任意非空组合都能审批', () => {
-  for (let mask = 1; mask < 8; mask++) {
-    const subset = files.filter((_, i) => mask & (1 << i))
-    assert.ok(eligible({ ...pr, changed_files: subset.length, additions: subset.length }, subset))
+test('任一收录表只新增或删除一行均可审批', () => {
+  for (const file of files) {
+    assert.ok(eligible(pr, [file]))
+    const removal = { additions: 0, deletions: 1 }
+    assert.ok(eligible({ ...pr, ...removal }, [{ ...file, ...removal, patch: '@@ -1 +0,0 @@\n-"old"' }]))
+    assert.ok(eligible(pr, [{ ...file, patch: '+' + '字'.repeat(3000) }]))
   }
 })
 
@@ -37,7 +39,7 @@ test('拒绝混入其他路径、未列全、改名、整文件删除、二进�
     { patch: '@@' },
   ]) {
     assert.ok(
-      !eligible({ ...pr, changed_files: 2, additions: 2 }, [files[0], { ...files[1], ...change }]),
+      !eligible(pr, [{ ...files[1], ...change }]),
     )
   }
   assert.ok(!eligible({ ...pr, changed_files: 2 }, [files[0]]))
@@ -45,15 +47,11 @@ test('拒绝混入其他路径、未列全、改名、整文件删除、二进�
   assert.ok(!eligible({ ...pr, base: { ref: 'release' } }, [files[0]]))
 })
 
-test('增删行跨文件合计，单行大改动单独限制字节数', () => {
-  const remove = (n) => ({ ...files[1], additions: 0, deletions: n, patch: '-old\n'.repeat(n) })
-  for (const n of [19, 20]) {
-    assert.equal(
-      eligible({ ...pr, changed_files: 2, deletions: n }, [files[0], remove(n)]),
-      n === 19,
-    )
-  }
-  assert.ok(!eligible(pr, [{ ...files[0], patch: '+' + '字'.repeat(3000) }]))
+test('多文件、多行和替换均需人工审批', () => {
+  assert.ok(!eligible({ ...pr, changed_files: 2, additions: 2 }, files.slice(0, 2)))
+  assert.ok(!eligible({ ...pr, additions: 2 }, [{ ...files[0], additions: 2, patch: '+a\n+b' }]))
+  assert.ok(!eligible({ ...pr, deletions: 1 }, [{ ...files[0], deletions: 1, patch: '-a\n+b' }]))
+  assert.ok(!eligible(pr, [{ ...files[0], patch: '-a' }]))
 })
 
 test('审批绑定提交，重复执行不重复审批，后续混入代码只撤销自己留下的审批', () => {

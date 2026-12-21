@@ -6,33 +6,26 @@ const registries = new Set([
   'data/registry/scripts.jsonl',
   'data/registry/personas.jsonl',
 ])
-const maxLines = 20
-const maxBytes = 8192
 const marker = '<!-- aurabot-registry-review -->'
 
-export function eligible(pr, files) {
-  if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main') return false
-  if (!files.length || files.length !== pr.changed_files || files.length > registries.size)
-    return false
+function singleLine(pr) {
+  return pr.changed_files === 1 &&
+    ((pr.additions === 1 && pr.deletions === 0) || (pr.additions === 0 && pr.deletions === 1))
+}
 
-  let lines = 0
-  let bytes = 0
-  for (const file of files) {
-    if (file.status !== 'modified' || !registries.has(file.filename) || !file.patch) return false
-    // 二进制文件、空变更及不完整的 diff 都交给人工审核。
-    const changes = file.patch.split('\n').filter((line) => /^[+-]/.test(line))
-    if (!changes.length || changes.length !== file.additions + file.deletions) return false
-    lines += changes.length
-    for (const line of changes) bytes += Buffer.byteLength(line.slice(1))
-  }
-  return lines === pr.additions + pr.deletions && lines <= maxLines && bytes <= maxBytes
+export function eligible(pr, files) {
+  if (pr.state !== 'open' || pr.draft || pr.base.ref !== 'main' || !singleLine(pr)) return false
+  const [file] = files
+  if (files.length !== 1 || file.status !== 'modified' || !registries.has(file.filename)) return false
+  if (file.additions !== pr.additions || file.deletions !== pr.deletions) return false
+  const changes = file.patch?.split('\n').filter((line) => /^[+-]/.test(line))
+  return changes?.length === 1 && changes[0][0] === (pr.additions ? '+' : '-')
 }
 
 export function review(api) {
   const pr = api('')
   if (pr.state !== 'open') return 'PR 已关闭'
-  const small = pr.changed_files <= registries.size && pr.additions + pr.deletions <= maxLines
-  const files = small ? api('/files') : []
+  const files = singleLine(pr) ? api('/files') : []
   const approve = eligible(pr, files)
   const previous = api('/reviews', 'pages').filter(
     (item) =>
@@ -63,7 +56,7 @@ export function review(api) {
   api('/reviews', 'POST', {
     event: 'APPROVE',
     commit_id: pr.head.sha,
-    body: marker + '\n仅修改收录表，变更量在自动审批范围内。此审批仅检查文件路径和改动大小。',
+    body: marker + '\n仅在一张收录表中新增或删除一行。自动审批只检查路径和改动行数。',
   })
   return '已自动审批 ' + pr.head.sha
 }

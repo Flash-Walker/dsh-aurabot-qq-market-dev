@@ -10,6 +10,6 @@
 
 [插件](data/registry/registry.jsonl) · [脚本](data/registry/scripts.jsonl) · [人格](data/registry/personas.jsonl) · [投稿与发布指南](https://aureth-labs.github.io/dsh-aurabot-qq-docs/dev/market-publish)
 
-提交到 `main` 的非草稿 PR 如果只修改上述三张收录表中的一张或多张，且增删合计不超过 20 行、改动内容不超过 8 KiB，GitHub Actions 会自动审批。超出范围交给维护者审核。自动审批不验证外部插件内容，合并仍由维护者决定。
+提交到 `main` 的非草稿 PR 如果只修改上述三张收录表中的一张，且整个 PR 只新增一行或只删除一行，GitHub Actions 会自动审批。替换一行按一次删除和一次新增计算，需要人工审核。自动审批不验证外部插件内容，合并仍由维护者决定。
 
 插件更新请递增版本号并发布 ZIP。市场每轮检查清单和发布记录，同版本且校验一致的 ZIP 可复用。脚本和人格每轮重新拉取，按文件内容计算 SHA-256，无需升级版本号。希望自动跟进更新时，请提交分支链接，指向固定提交的链接只会读取该提交的内容。
