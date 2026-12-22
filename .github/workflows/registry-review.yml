@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   review:
+    # 以接收 PR 的仓库为准，来自 Fork 的官方投稿仍会正常审核。
+    if: github.repository == 'aureth-labs/dsh-aurabot-qq-market-dev'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
