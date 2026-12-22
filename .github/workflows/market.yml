@@ -32,6 +32,8 @@ concurrency:
 
 jobs:
   build:
+    # Fork 可通过推送或手动运行验证索引，定时重建只在官方仓库执行。
+    if: github.event_name != 'schedule' || github.repository == 'aureth-labs/dsh-aurabot-qq-market-dev'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -80,7 +82,7 @@ jobs:
   # 出口一：GitHub Pages。人和宿主都能直接开，不受 raw 的限流影响。
   pages:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'aureth-labs/dsh-aurabot-qq-market-dev' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -129,7 +131,7 @@ jobs:
   # 出口二：固定 tag 的 Release。覆盖索引和报告。
   release:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'aureth-labs/dsh-aurabot-qq-market-dev' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -160,7 +162,7 @@ jobs:
   # 出口三：market 分支。raw 直链给客户端做兜底，也方便 git 侧回滚。
   branch:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'aureth-labs/dsh-aurabot-qq-market-dev' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
